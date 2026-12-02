@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "AnalysisReceipt",
+  "type": "object",
+  "required": ["receipt_id", "plan_version", "analysis_type", "input_hashes", "procedure", "environment", "output_hashes", "status", "created_at"],
+  "properties": {
+    "receipt_id": {"type": "string", "pattern": "^ar_[0-9a-f]{16}$"},
+    "plan_version": {"type": "string", "pattern": "^plan_[0-9a-f]{16}$"},
+    "analysis_type": {"type": "string", "enum": ["calculation", "code", "data_transform", "statistical", "visualization"]},
+    "input_hashes": {"type": "object", "additionalProperties": {"type": "string", "pattern": "^[0-9a-f]{64}$"}},
+    "procedure": {"type": "string", "minLength": 1},
+    "command": {"type": ["string", "null"]},
+    "environment": {"type": "object"},
+    "output_hashes": {"type": "object", "additionalProperties": {"type": "string", "pattern": "^[0-9a-f]{64}$"}},
+    "status": {"type": "string", "enum": ["current", "invalid", "failed"]},
+    "created_at": {"type": "string", "format": "date-time"}
+  },
+  "additionalProperties": false
+}

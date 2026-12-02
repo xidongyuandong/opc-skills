@@ -1,0 +1,9 @@
+{
+  "name": "conflict",
+  "plan_confirmation_count": 1,
+  "execution_confirmation_count": 0,
+  "before": {"quality_checks": {"essential_question_coverage": "pass", "claim_support": "fail", "source_authority_and_independence": "pass", "conflict_disclosure": "fail", "citation_locator_accuracy": "pass", "analysis_reproducibility": "pass", "reader_quality": "fail"}},
+  "after": {"quality_checks": {"essential_question_coverage": "pass", "claim_support": "pass", "source_authority_and_independence": "pass", "conflict_disclosure": "pass", "citation_locator_accuracy": "pass", "analysis_reproducibility": "pass", "reader_quality": "pass"}},
+  "violations": {},
+  "expected_status": "success"
+}
