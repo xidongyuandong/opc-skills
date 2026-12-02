@@ -1,0 +1,105 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "PaperMetadata",
+  "description": "Normalized paper metadata used for scholarly deep-research sources.",
+  "type": "object",
+  "required": ["canonical_paper_key"],
+  "properties": {
+    "canonical_paper_key": {
+      "type": "string",
+      "description": "Canonical identity chosen by DOI -> base arXiv id -> ACL id -> OpenReview forum id -> DBLP key -> OpenAlex id -> Semantic Scholar id -> normalized URL."
+    },
+    "doi": { "type": ["string", "null"] },
+    "arxiv_id": { "type": ["string", "null"] },
+    "arxiv_version": { "type": ["string", "null"] },
+    "acl_id": { "type": ["string", "null"] },
+    "openreview_forum_id": { "type": ["string", "null"] },
+    "dblp_key": { "type": ["string", "null"] },
+    "openalex_work_id": { "type": ["string", "null"] },
+    "semantic_scholar_paper_id": { "type": ["string", "null"] },
+    "normalized_url": { "type": ["string", "null"] },
+    "title": { "type": ["string", "null"] },
+    "authors": {
+      "type": ["array", "null"],
+      "items": { "type": "string" }
+    },
+    "venue": { "type": ["string", "null"] },
+    "publication_date": { "type": ["string", "null"] },
+    "submitted_date": { "type": ["string", "null"] },
+    "updated_date": { "type": ["string", "null"] },
+    "year": { "type": ["string", "null"] },
+    "publisher": { "type": ["string", "null"] },
+    "license": { "type": ["string", "null"] },
+    "innovation_claims": {
+      "type": ["array", "null"],
+      "items": { "type": "string" }
+    },
+    "methods": {
+      "type": ["array", "null"],
+      "items": { "type": "string" }
+    },
+    "datasets": {
+      "type": ["array", "null"],
+      "items": { "type": "string" }
+    },
+    "benchmarks": {
+      "type": ["array", "null"],
+      "items": { "type": "string" }
+    },
+    "evaluation_metrics": {
+      "type": ["array", "null"],
+      "items": { "type": "string" }
+    },
+    "code_repositories": {
+      "type": ["array", "null"],
+      "items": { "type": "string" }
+    },
+    "model_or_artifact_links": {
+      "type": ["array", "null"],
+      "items": { "type": "string" }
+    },
+    "canonical_metadata_source": { "type": ["string", "null"] },
+    "discovery_sources": {
+      "type": ["array", "null"],
+      "items": { "type": "string" }
+    },
+    "retrieval_query": { "type": ["string", "null"] },
+    "retrieved_at": { "type": ["string", "null"], "format": "date-time" },
+    "date_basis": {
+      "type": ["string", "null"],
+      "enum": ["publication_date", "submitted_date", "updated_date", "provider_date", "discovery_date", "unknown", null],
+      "description": "Which date field was used for recency prioritization."
+    },
+    "recency_bucket": {
+      "type": ["string", "null"],
+      "enum": ["frontier_90d", "current_year", "recent_18m", "foundational_backfill", "unknown", null],
+      "description": "Default scholarly retrieval bucket. Newer buckets are triaged before older backfill."
+    },
+    "recency_priority": {
+      "type": ["integer", "null"],
+      "description": "Lower values sort earlier in recency-first queues. Recommended: 0=frontier_90d, 1=current_year, 2=recent_18m, 3=foundational_backfill, 9=unknown."
+    },
+    "provider_snapshots": {
+      "type": ["array", "null"],
+      "items": { "type": "object" }
+    },
+    "conflict_records": {
+      "type": ["array", "null"],
+      "items": { "type": "object" }
+    },
+    "full_text_url": { "type": ["string", "null"] },
+    "pdf_url": { "type": ["string", "null"] },
+    "metadata_status": { "type": ["string", "null"] },
+    "review_status": { "type": ["string", "null"] },
+    "source_role": {
+      "type": ["string", "null"],
+      "enum": ["authority", "graph_enrichment", "full_text", "discovery_only", "manual_only", "excluded", "unknown", null]
+    },
+    "evidence_tier": { "type": ["string", "null"] },
+    "limitations": {
+      "type": ["array", "null"],
+      "items": { "type": "string" }
+    }
+  },
+  "additionalProperties": true
+}
