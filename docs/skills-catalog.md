@@ -16,11 +16,16 @@ Only these entries are available in this public snapshot. This table and both RE
 
 | Skill | Default sync | Purpose |
 |---|---:|---|
+| `agent-reach` | No | Search and read content across many platforms; provide a platform and keywords or a link; some channels need your own login or proxy setup. |
 | `clash-verge-add-static-ip` | No | Self-contained static-IP subscription workflow: detect/install Clash Verge, collect inputs, build and register a region-named subscription, then verify refresh and exit behavior. |
 | `code-exec` | No | Executes an already confirmed Plan/Todo through scoped implementation, regression checks, review, and evidence closeout. |
+| `deep-research` | No | Multi-source research with citation tracking, evidence persistence and claim-level checks; provide a question and scope, get a cited report and source registry. |
 | `engineer-router` | No | Route tasks with explicit project/workspace context. |
+| `firecrawl-recursive-site` | No | Bounded site crawl for topic-relevant pages with a coverage ledger; provide a topic, direction and seed URL, get included, missed and failed lists. |
 | `marketplace-zxgc` | Yes | Maintain this local Codex marketplace pack, including skills, AGENTS templates, hooks, install scripts and validation. |
 | `multi-agent-orchestrator` | No | Coordinate dependency waves, file ownership and acceptance. |
+| `paper-llm-wiki` | No | Compile papers and technical documents into a maintainable wiki that keeps contradictions and tradeoffs; provide a corpus, get a queryable, lint-checked wiki. |
+| `read-wechat-articles` | No | Read and save WeChat Official Account articles with source receipts; provide article links, get Markdown, original HTML and metadata. |
 | `requirement-to-plan` | No | Converts ambiguous or document-driven requirements into one evidence-based, confirmation-gated Plan/Todo. |
 | `self-improvement-session` | No | Archives factual retrospectives and drafts reusable behavior improvements while requiring confirmation for behavior-changing assets. |
 

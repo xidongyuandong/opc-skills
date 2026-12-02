@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ResearchEvent",
+  "type": "object",
+  "required": ["run_id", "event_id", "sequence", "occurred_at", "plan_version", "event_type", "entity_refs", "public_summary", "payload_hash"],
+  "properties": {
+    "run_id": {"type": "string", "pattern": "^run_[0-9a-f]{16}$"},
+    "event_id": {"type": "string", "pattern": "^evt_[0-9a-f]{16}$"},
+    "sequence": {"type": "integer", "minimum": 1},
+    "occurred_at": {"type": "string", "format": "date-time"},
+    "plan_version": {"type": "string", "pattern": "^plan_[0-9a-f]{16}$"},
+    "event_type": {"type": "string", "enum": ["stage_started", "stage_completed", "query_started", "query_completed", "source_accepted", "source_rejected", "gap_found", "gap_resolved", "quality_checked", "recovery_started", "recovery_completed", "claim_invalidated", "artifact_invalidated", "artifact_rebuilt", "report_revised", "run_completed_partial", "run_completed_success"]},
+    "entity_refs": {"type": "array", "items": {"type": "string"}},
+    "public_summary": {"type": "string", "minLength": 1},
+    "details": {"type": "object"},
+    "payload_hash": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+  },
+  "additionalProperties": false
+}

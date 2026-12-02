@@ -1,0 +1,6 @@
+interface:
+  display_name: "读取微信公众号文章"
+  short_description: "稳定读取、清洗、验证微信公众号文章正文与完整来源元数据"
+  default_prompt: "Use $read-wechat-articles to read and verify the supplied WeChat Official Account article."
+policy:
+  allow_implicit_invocation: true
