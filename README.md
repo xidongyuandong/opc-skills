@@ -137,6 +137,11 @@ https://gitlab.chehejia.com/zhengyuyu/marketplace-zxgc.git
 | [self-improvement-session](plugins/marketplace-zxgc/skills/self-improvement-session/SKILL.md) | 复盘任务并归档可复用经验，减少重复错误；提供结果或纠偏记录，行为规则变更另行确认。 |
 | [marketplace-zxgc](plugins/marketplace-zxgc/skills/marketplace-zxgc/SKILL.md) | 维护技能包、目录和安装约定，保持兼容；在克隆仓库中提出更新、同步或校验需求。 |
 | [clash-verge-add-static-ip](plugins/marketplace-zxgc/skills/clash-verge-add-static-ip/SKILL.md) | 创建独立静态IP订阅并核验出口；先检查 Clash Verge 安装，再提供配置路径和代理资料；仅安装此目录。 |
+| [deep-research](plugins/marketplace-zxgc/skills/deep-research/SKILL.md) | 多来源调研并跟踪引用、留存证据、逐条核验主张，减少“有报告无依据”；提供调研问题与范围，输出带引用的报告和来源登记。 |
+| [paper-llm-wiki](plugins/marketplace-zxgc/skills/paper-llm-wiki/SKILL.md) | 把论文和技术文档编译成可维护的知识库，保留矛盾与取舍；提供论文或文档语料，生成可查询、可检查的 wiki。 |
+| [firecrawl-recursive-site](plugins/marketplace-zxgc/skills/firecrawl-recursive-site/SKILL.md) | 从种子网址有界采集主题相关页面并给出覆盖台账；提供主题、内容方向和种子 URL，输出已采、未采、失败清单。 |
+| [read-wechat-articles](plugins/marketplace-zxgc/skills/read-wechat-articles/SKILL.md) | 读取并保存微信公众号文章及来源回执；提供文章链接，输出 Markdown、原始 HTML 与元数据。 |
+| [agent-reach](plugins/marketplace-zxgc/skills/agent-reach/SKILL.md) | 统一搜索和读取多个平台内容；提供平台与关键词或链接，部分渠道需自行配置登录或代理。 |
 
 ### 历史清单（当前仓库未提供）
 

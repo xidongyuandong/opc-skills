@@ -142,6 +142,11 @@ Available skills and historical entries are separated using the current reposito
 | [self-improvement-session](plugins/marketplace-zxgc/skills/self-improvement-session/SKILL.md) | Learn from outcomes or corrections; provide evidence, then approve behavior changes separately. |
 | [marketplace-zxgc](plugins/marketplace-zxgc/skills/marketplace-zxgc/SKILL.md) | Maintain pack consistency; request updates, sync or validation from the cloned repository. |
 | [clash-verge-add-static-ip](plugins/marketplace-zxgc/skills/clash-verge-add-static-ip/SKILL.md) | Self-contained static-IP workflow; check installation first, then provide profile and proxy details. No sibling skill needed. |
+| [deep-research](plugins/marketplace-zxgc/skills/deep-research/SKILL.md) | Multi-source research with citation tracking, evidence persistence and claim-level checks; provide a question and scope, get a cited report and source registry. |
+| [paper-llm-wiki](plugins/marketplace-zxgc/skills/paper-llm-wiki/SKILL.md) | Compile papers and technical documents into a maintainable wiki that keeps contradictions and tradeoffs; provide a corpus, get a queryable, lint-checked wiki. |
+| [firecrawl-recursive-site](plugins/marketplace-zxgc/skills/firecrawl-recursive-site/SKILL.md) | Bounded site crawl for topic-relevant pages with a coverage ledger; provide a topic, direction and seed URL, get included, missed and failed lists. |
+| [read-wechat-articles](plugins/marketplace-zxgc/skills/read-wechat-articles/SKILL.md) | Read and save WeChat Official Account articles with source receipts; provide article links, get Markdown, original HTML and metadata. |
+| [agent-reach](plugins/marketplace-zxgc/skills/agent-reach/SKILL.md) | Search and read content across many platforms; provide a platform and keywords or a link; some channels need your own login or proxy setup. |
 
 ### Historical entries (not shipped in the current repository)
 
