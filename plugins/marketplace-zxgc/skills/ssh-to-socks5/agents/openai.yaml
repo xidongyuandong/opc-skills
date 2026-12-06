@@ -1,0 +1,3 @@
+interface:
+  display_name: "SSH 转 SOCKS5"
+  short_description: "通过 SSH 部署、排查并验证服务器端 SOCKS5"
