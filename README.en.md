@@ -142,6 +142,7 @@ Available skills and historical entries are separated using the current reposito
 | [self-improvement-session](plugins/marketplace-zxgc/skills/self-improvement-session/SKILL.md) | Learn from outcomes or corrections; provide evidence, then approve behavior changes separately. |
 | [marketplace-zxgc](plugins/marketplace-zxgc/skills/marketplace-zxgc/SKILL.md) | Maintain pack consistency; request updates, sync or validation from the cloned repository. |
 | [clash-verge-add-static-ip](plugins/marketplace-zxgc/skills/clash-verge-add-static-ip/SKILL.md) | Self-contained static-IP workflow; check installation first, then provide profile and proxy details. No sibling skill needed. |
+| [ssh-to-socks5](plugins/marketplace-zxgc/skills/ssh-to-socks5/SKILL.md) | Deploy or troubleshoot a server-side SOCKS5 over authorized SSH; verify auth, rejection and real exit with a read-only probe. |
 
 ### Historical entries (not shipped in the current repository)
 
