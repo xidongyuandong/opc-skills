@@ -23,6 +23,7 @@ Only these entries are available in this public snapshot. This table and both RE
 | `multi-agent-orchestrator` | No | Coordinate dependency waves, file ownership and acceptance. |
 | `requirement-to-plan` | No | Converts ambiguous or document-driven requirements into one evidence-based, confirmation-gated Plan/Todo. |
 | `self-improvement-session` | No | Archives factual retrospectives and drafts reusable behavior improvements while requiring confirmation for behavior-changing assets. |
+| `ssh-to-socks5` | No | Deploy, verify or troubleshoot a directly reachable server-side SOCKS5 service over authorized SSH (Dante/PAM credentials, fixed-exit acceptance, listener and autostart checks), with a read-only positive/negative probe. |
 
 ## Historical Catalog (not packaged)
 
