@@ -143,6 +143,7 @@ Available skills and historical entries are separated using the current reposito
 | [marketplace-zxgc](plugins/marketplace-zxgc/skills/marketplace-zxgc/SKILL.md) | Maintain pack consistency; request updates, sync or validation from the cloned repository. |
 | [clash-verge-add-static-ip](plugins/marketplace-zxgc/skills/clash-verge-add-static-ip/SKILL.md) | Self-contained static-IP workflow; check installation first, then provide profile and proxy details. No sibling skill needed. |
 | [ssh-to-socks5](plugins/marketplace-zxgc/skills/ssh-to-socks5/SKILL.md) | Deploy or troubleshoot a server-side SOCKS5 over authorized SSH; verify auth, rejection and real exit with a read-only probe. |
+| [fix-issues-switch-codex-login-method](plugins/marketplace-zxgc/skills/fix-issues-switch-codex-login-method/SKILL.md) | After switching Codex login method or provider, move unarchived local sessions (all or by UUID) to the current `model_provider`; preview first, apply only when authorized, then re-verify. |
 
 ### Historical entries (not shipped in the current repository)
 

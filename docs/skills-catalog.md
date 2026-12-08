@@ -19,6 +19,7 @@ Only these entries are available in this public snapshot. This table and both RE
 | `clash-verge-add-static-ip` | No | Self-contained static-IP subscription workflow: detect/install Clash Verge, collect inputs, build and register a region-named subscription, then verify refresh and exit behavior. |
 | `code-exec` | No | Executes an already confirmed Plan/Todo through scoped implementation, regression checks, review, and evidence closeout. |
 | `engineer-router` | No | Route tasks with explicit project/workspace context. |
+| `fix-issues-switch-codex-login-method` | No | Preview or switch the model provider recorded in local unarchived Codex sessions (rollout first line plus SQLite index) to the current `config.toml` `model_provider`, so old sessions stop using the previous provider after a login-method change; same-byte-length guard, per-session commit, re-preview verification. |
 | `marketplace-zxgc` | Yes | Maintain this local Codex marketplace pack, including skills, AGENTS templates, hooks, install scripts and validation. |
 | `multi-agent-orchestrator` | No | Coordinate dependency waves, file ownership and acceptance. |
 | `requirement-to-plan` | No | Converts ambiguous or document-driven requirements into one evidence-based, confirmation-gated Plan/Todo. |
