@@ -138,6 +138,7 @@ https://gitlab.chehejia.com/zhengyuyu/marketplace-zxgc.git
 | [marketplace-zxgc](plugins/marketplace-zxgc/skills/marketplace-zxgc/SKILL.md) | 维护技能包、目录和安装约定，保持兼容；在克隆仓库中提出更新、同步或校验需求。 |
 | [clash-verge-add-static-ip](plugins/marketplace-zxgc/skills/clash-verge-add-static-ip/SKILL.md) | 创建独立静态IP订阅并核验出口；先检查 Clash Verge 安装，再提供配置路径和代理资料；仅安装此目录。 |
 | [ssh-to-socks5](plugins/marketplace-zxgc/skills/ssh-to-socks5/SKILL.md) | 通过已授权 SSH 在云服务器上部署或排查可直连的 SOCKS5，并用只读探针验证认证、拒绝和实际出口；提供主机、端口和私有凭证位置。 |
+| [fix-issues-switch-codex-login-method](plugins/marketplace-zxgc/skills/fix-issues-switch-codex-login-method/SKILL.md) | 切换登录方式或服务商后，批量或按会话 UUID 把本机 Codex 未归档会话改到当前 config.toml 的 model_provider，修复旧会话沿用原服务商；先预览，授权后写入并复核。 |
 
 ### 历史清单（当前仓库未提供）
 
