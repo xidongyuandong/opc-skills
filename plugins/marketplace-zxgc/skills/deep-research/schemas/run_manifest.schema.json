@@ -1,0 +1,160 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "RunManifest",
+  "description": "Research run manifest. Version 4 adds a confirmed plan contract and autonomous quality-driven execution while accepting legacy 3.0 manifests.",
+  "type": "object",
+  "required": ["version", "query", "mode", "started_at", "report_dir", "artifact_paths"],
+  "properties": {
+    "version": {"type": "string", "enum": ["3.0.0", "4.0.0"]},
+    "query": {"type": "string"},
+    "mode": {"type": "string", "enum": ["quick", "standard", "deep", "ultradeep"]},
+    "started_at": {"type": "string", "format": "date-time"},
+    "finished_at": {"type": ["string", "null"], "format": "date-time", "default": null},
+    "plan_version": {"type": "string", "pattern": "^plan_[0-9a-f]{16}$"},
+    "plan_contract": {
+      "type": "object",
+      "required": ["query", "scope", "deliverables", "source_policy", "execution_authorization", "quality_gates"],
+      "properties": {
+        "query": {"type": "string"},
+        "scope": {"type": "object"},
+        "deliverables": {"type": "array", "items": {"type": "string"}},
+        "source_policy": {"type": "object"},
+        "execution_authorization": {"type": "object"},
+        "quality_gates": {"type": "object"}
+      },
+      "additionalProperties": false
+    },
+    "confirmation": {
+      "type": "object",
+      "required": ["status"],
+      "properties": {
+        "status": {"type": "string", "enum": ["pending", "confirmed"]},
+        "confirmed_at": {"type": ["string", "null"], "format": "date-time"},
+        "confirmed_hash": {"type": ["string", "null"], "pattern": "^[0-9a-f]{64}$"},
+        "confirmed_by": {"type": ["string", "null"]}
+      },
+      "additionalProperties": false
+    },
+    "source_policy": {
+      "type": "object",
+      "properties": {
+        "allowed_domains": {"type": "array", "items": {"type": "string"}, "default": []},
+        "denied_domains": {"type": "array", "items": {"type": "string"}, "default": []},
+        "allowed_access_classes": {"type": "array", "items": {"enum": ["public", "private", "restricted"]}, "default": ["public"]},
+        "languages": {"type": "array", "items": {"type": "string"}, "default": []},
+        "cutoff": {"type": ["string", "null"]},
+        "authority_preference": {"type": "array", "items": {"type": "string"}, "default": []}
+      },
+      "additionalProperties": false
+    },
+    "execution_authorization": {
+      "type": "object",
+      "description": "Capabilities approved at the single plan-stage confirmation. Platform-enforced safety boundaries still apply.",
+      "properties": {
+        "local_read": {"type": "boolean", "default": true},
+        "local_write": {"type": "boolean", "default": false},
+        "public_web": {"type": "boolean", "default": false},
+        "private_sources": {"type": "boolean", "default": false},
+        "code_execution": {"type": "boolean", "default": false},
+        "subagents": {"type": "boolean", "default": false},
+        "remote_write": {"type": "boolean", "default": false},
+        "publication": {"type": "boolean", "default": false},
+        "credential_change": {"type": "boolean", "default": false},
+        "destructive_actions": {"type": "boolean", "default": false}
+      },
+      "additionalProperties": false
+    },
+    "quality_gates": {
+      "type": "object",
+      "properties": {
+        "essential_question_coverage": {"type": "boolean", "default": true},
+        "claim_support": {"type": "boolean", "default": true},
+        "source_authority_and_independence": {"type": "boolean", "default": true},
+        "conflict_disclosure": {"type": "boolean", "default": true},
+        "citation_locator_accuracy": {"type": "boolean", "default": true},
+        "analysis_reproducibility": {"type": "boolean", "default": true},
+        "reader_quality": {"type": "boolean", "default": true}
+      },
+      "additionalProperties": false
+    },
+    "execution_status": {"type": "string", "enum": ["pending_confirmation", "running", "recovering", "quality_review", "success", "partial", "failed"]},
+    "assumptions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["assumption_id", "text", "materiality", "status"],
+        "properties": {
+          "assumption_id": {"type": "string", "pattern": "^asm_[0-9a-f]{8}$"},
+          "text": {"type": "string"},
+          "materiality": {"type": "string", "enum": ["low", "medium", "high"]},
+          "status": {"type": "string", "enum": ["implicit", "user_confirmed", "evidence_validated"]}
+        },
+        "additionalProperties": false
+      },
+      "default": []
+    },
+    "provider_config": {
+      "type": "object",
+      "properties": {
+        "primary": {"type": "string"},
+        "web": {"type": "array", "items": {"type": "string"}},
+        "scholarly": {"type": "array", "items": {"type": "string"}},
+        "providers": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["name", "role", "status"],
+            "properties": {
+              "name": {"type": "string"},
+              "role": {"type": "string", "enum": ["authority", "graph_enrichment", "full_text", "discovery_only", "manual_only", "excluded", "unknown"]},
+              "status": {"type": "string", "enum": ["available", "unavailable", "not_configured", "deferred", "failed"]},
+              "query": {"type": ["string", "null"]},
+              "retrieved_at": {"type": ["string", "null"], "format": "date-time"},
+              "rate_limit": {"type": ["string", "null"]},
+              "notes": {"type": ["string", "null"]}
+            },
+            "additionalProperties": false
+          }
+        }
+      },
+      "default": {"primary": "installed-web-data", "web": ["firecrawl"], "scholarly": [], "providers": []}
+    },
+    "report_dir": {"type": "string"},
+    "artifact_paths": {
+      "type": "object",
+      "required": ["sources", "evidence", "claims", "report"],
+      "properties": {
+        "sources": {"type": "string", "default": "sources.jsonl"},
+        "evidence": {"type": "string", "default": "evidence.jsonl"},
+        "claims": {"type": "string", "default": "claims.jsonl"},
+        "report": {"type": "string", "default": "report.md"},
+        "events": {"type": "string", "default": "events.jsonl"},
+        "checkpoint": {"type": "string", "default": "checkpoint.json"},
+        "analysis_receipts": {"type": "string", "default": "analysis_receipts.jsonl"},
+        "revision_graph": {"type": "string", "default": "revision_graph.json"}
+      },
+      "additionalProperties": false
+    },
+    "current_checkpoint": {
+      "type": ["object", "null"],
+      "properties": {
+        "path": {"type": "string"},
+        "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "sequence": {"type": "integer", "minimum": 0},
+        "created_at": {"type": "string", "format": "date-time"}
+      },
+      "additionalProperties": false,
+      "default": null
+    },
+    "continuation": {
+      "type": ["object", "null"],
+      "properties": {
+        "previous_run_manifest": {"type": "string"},
+        "resumed_at": {"type": "string", "format": "date-time"},
+        "sections_completed": {"type": "array", "items": {"type": "string"}}
+      },
+      "default": null
+    }
+  },
+  "additionalProperties": false
+}

@@ -144,6 +144,11 @@ Available skills and historical entries are separated using the current reposito
 | [clash-verge-add-static-ip](plugins/marketplace-zxgc/skills/clash-verge-add-static-ip/SKILL.md) | Self-contained static-IP workflow; check installation first, then provide profile and proxy details. No sibling skill needed. |
 | [ssh-to-socks5](plugins/marketplace-zxgc/skills/ssh-to-socks5/SKILL.md) | Deploy or troubleshoot a server-side SOCKS5 over authorized SSH; verify auth, rejection and real exit with a read-only probe. |
 | [fix-issues-switch-codex-login-method](plugins/marketplace-zxgc/skills/fix-issues-switch-codex-login-method/SKILL.md) | After switching Codex login method or provider, move unarchived local sessions (all or by UUID) to the current `model_provider`; preview first, apply only when authorized, then re-verify. |
+| [deep-research](plugins/marketplace-zxgc/skills/deep-research/SKILL.md) | Multi-source research with citation tracking, evidence persistence and claim-level checks; provide a question and scope, get a cited report and source registry. |
+| [paper-llm-wiki](plugins/marketplace-zxgc/skills/paper-llm-wiki/SKILL.md) | Compile papers and technical documents into a maintainable wiki that keeps contradictions and tradeoffs; provide a corpus, get a queryable, lint-checked wiki. |
+| [firecrawl-recursive-site](plugins/marketplace-zxgc/skills/firecrawl-recursive-site/SKILL.md) | Bounded site crawl for topic-relevant pages with a coverage ledger; provide a topic, direction and seed URL, get included, missed and failed lists. |
+| [read-wechat-articles](plugins/marketplace-zxgc/skills/read-wechat-articles/SKILL.md) | Read and save WeChat Official Account articles with source receipts; provide article links, get Markdown, original HTML and metadata. |
+| [agent-reach](plugins/marketplace-zxgc/skills/agent-reach/SKILL.md) | Search and read content across many platforms; provide a platform and keywords or a link; some channels need your own login or proxy setup. |
 
 ### Historical entries (not shipped in the current repository)
 

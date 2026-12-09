@@ -1,0 +1,3 @@
+display_name: Paper LLM Wiki
+short_description: Compile papers into a governed LLM wiki and engineering world model.
+default_prompt: Use paper-llm-wiki to design or audit a paper knowledge compilation pipeline.
