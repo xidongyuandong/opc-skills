@@ -139,6 +139,11 @@ https://gitlab.chehejia.com/zhengyuyu/marketplace-zxgc.git
 | [clash-verge-add-static-ip](plugins/marketplace-zxgc/skills/clash-verge-add-static-ip/SKILL.md) | 创建独立静态IP订阅并核验出口；先检查 Clash Verge 安装，再提供配置路径和代理资料；仅安装此目录。 |
 | [ssh-to-socks5](plugins/marketplace-zxgc/skills/ssh-to-socks5/SKILL.md) | 通过已授权 SSH 在云服务器上部署或排查可直连的 SOCKS5，并用只读探针验证认证、拒绝和实际出口；提供主机、端口和私有凭证位置。 |
 | [fix-issues-switch-codex-login-method](plugins/marketplace-zxgc/skills/fix-issues-switch-codex-login-method/SKILL.md) | 切换登录方式或服务商后，批量或按会话 UUID 把本机 Codex 未归档会话改到当前 config.toml 的 model_provider，修复旧会话沿用原服务商；先预览，授权后写入并复核。 |
+| [deep-research](plugins/marketplace-zxgc/skills/deep-research/SKILL.md) | 多来源调研并跟踪引用、留存证据、逐条核验主张，减少“有报告无依据”；提供调研问题与范围，输出带引用的报告和来源登记。 |
+| [paper-llm-wiki](plugins/marketplace-zxgc/skills/paper-llm-wiki/SKILL.md) | 把论文和技术文档编译成可维护的知识库，保留矛盾与取舍；提供论文或文档语料，生成可查询、可检查的 wiki。 |
+| [firecrawl-recursive-site](plugins/marketplace-zxgc/skills/firecrawl-recursive-site/SKILL.md) | 从种子网址有界采集主题相关页面并给出覆盖台账；提供主题、内容方向和种子 URL，输出已采、未采、失败清单。 |
+| [read-wechat-articles](plugins/marketplace-zxgc/skills/read-wechat-articles/SKILL.md) | 读取并保存微信公众号文章及来源回执；提供文章链接，输出 Markdown、原始 HTML 与元数据。 |
+| [agent-reach](plugins/marketplace-zxgc/skills/agent-reach/SKILL.md) | 统一搜索和读取多个平台内容；提供平台与关键词或链接，部分渠道需自行配置登录或代理。 |
 
 ### 历史清单（当前仓库未提供）
 
