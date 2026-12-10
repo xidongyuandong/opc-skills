@@ -1,0 +1,23 @@
+{
+  "name": "t3-fanyi",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Fanyi translation as a T3 Code plugin (targets the plugin API of pingdotgg/t3code#40222).",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18.3 (install); >=23.6 (tests)"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node scripts/build.mjs && node --test packages/core/test/core.test.ts test/plugin.test.ts test/install.test.ts",
+    "install-plugin": "node scripts/install.mjs",
+    "typecheck": "node scripts/build.mjs && tsc -p ."
+  },
+  "devDependencies": {
+    "@types/node": "26.6.11",
+    "@types/react": "19.3.3",
+    "effect": "4.1.5",
+    "typescript": "7.0.2"
+  }
+}
