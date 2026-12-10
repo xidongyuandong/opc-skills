@@ -259,3 +259,16 @@ python3 "$TASK2ZXGC_SCRIPT" --push --agent-summary-file /tmp/task2zxgc-summary.j
 使用 `engineer-router` 绑定明确的任务上下文，`requirement-to-plan` 生成稳定的任务拆解，`code-exec` 在限定范围内执行，`multi-agent-orchestrator` 管理依赖波次和验收。请配置当前工具实际支持的模型 ID。
 
 详见[安装配置、使用边界和只读演练](docs/multi-agent-setup.md)。本可选包不改变默认同步集。Markdown 说明与产物默认使用简体中文，必要术语、字段、命令和链接可保持英文。
+
+## T3 Code 插件：t3-fanyi
+
+[`t3-plugins/t3-fanyi`](t3-plugins/t3-fanyi/README.md) 是 [T3 Code](https://github.com/pingdotgg/t3code) 的翻译插件（基于 [fanyi](https://github.com/JrCx7scC/claude-code-fanyi)）：用母语输入的提示词以英文发送给所有提供方，每条回复下方显示译文，智能体读取的对话历史保持英文。它不是 Codex 插件，不在 `.agents/plugins/marketplace.json` 中登记。
+
+仅支持带插件 API 的 T3 构建（[pingdotgg/t3code#40222](https://github.com/pingdotgg/t3code/pull/40222)，实验性）。从 GitHub 安装、校验、升级和卸载见[安装指南](t3-plugins/t3-fanyi/INSTALL.md)，智能体可按步骤执行：
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/xidongyuandong/opc-skills/main/t3-plugins/t3-fanyi/scripts/install-from-github.sh \
+  | bash -s -- --state-dir "${T3CODE_HOME:-$HOME/.t3}/userdata" --language zh-Hans
+```
+
+安装到正在使用的 `~/.t3/userdata` 需在用户同意后加 `--allow-live-install`，否则安装器会拒绝。

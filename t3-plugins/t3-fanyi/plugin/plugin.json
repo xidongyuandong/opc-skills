@@ -1,0 +1,9 @@
+{
+  "id": "local.fanyi",
+  "apiVersion": 1,
+  "name": "Fanyi translation",
+  "version": "0.1.0",
+  "sourceUrl": "https://github.com/JrCx7scC/claude-code-fanyi",
+  "permissions": ["ui", "routing", "actions", "server:events", "server:services"],
+  "entries": { "web": "web.tsx", "server": "server.ts" }
+}
