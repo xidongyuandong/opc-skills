@@ -273,3 +273,16 @@ The legacy team-installation/posthook guide and `task2zxgc` implementation are n
 Use `engineer-router` to bind explicit task context, `requirement-to-plan` to produce stable task decomposition, `code-exec` to execute within scope, and `multi-agent-orchestrator` to manage dependency waves and acceptance. Configure model IDs actually supported by your current tool.
 
 See [installation, limitations and a read-only dry run](docs/multi-agent-setup.md). This optional pack does not change the default sync set. Its Markdown guidance and outputs default to Simplified Chinese; necessary terms, fields, commands and links may remain in English. This English README is an explicit navigation alternative.
+
+## T3 Code plugin: t3-fanyi
+
+[`t3-plugins/t3-fanyi`](t3-plugins/t3-fanyi/README.md) is a translation plugin for [T3 Code](https://github.com/pingdotgg/t3code), based on [fanyi](https://github.com/JrCx7scC/claude-code-fanyi): prompts typed in your language reach every provider in English, and each reply gets a translation under it, while the history agents read stays English. It is not a Codex plugin and is not listed in `.agents/plugins/marketplace.json`.
+
+It needs a T3 build with the plugin API of [pingdotgg/t3code#40222](https://github.com/pingdotgg/t3code/pull/40222) (experimental). Installing from GitHub, checking, upgrading and uninstalling are in the [install guide](t3-plugins/t3-fanyi/INSTALL.md), written so an agent can follow it:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/xidongyuandong/opc-skills/main/t3-plugins/t3-fanyi/scripts/install-from-github.sh \
+  | bash -s -- --state-dir "${T3CODE_HOME:-$HOME/.t3}/userdata" --language zh-Hans
+```
+
+Installing into `~/.t3/userdata`, the T3 in daily use, also needs `--allow-live-install`, added once the user agrees; otherwise the installer refuses.
