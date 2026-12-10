@@ -65,7 +65,9 @@ Decide:
 - **No, and this is the user's real T3** → stop and tell the user this T3 cannot load plugins.
 - **No, but this is a trial in an isolated home, or the user asked to stage the plugin for a
   plugin-capable T3 they will run with this home later** → continue. The installer prints
-  `Note: no plugins-state.json here yet`; that is expected here. Steps 4–6 wait until that T3 runs.
+  `Note: no plugins-state.json here yet`; that is expected here. Steps 4–6 wait until that T3 runs
+  with this home: `T3CODE_HOME=<home> t3` for the `t3` command, or `vp run dev --home-dir <home>`
+  in a source checkout.
 
 ## Step 3 — Install from GitHub
 
@@ -84,6 +86,9 @@ curl -fsSL https://raw.githubusercontent.com/xidongyuandong/opc-skills/main/t3-p
 ```
 
 The install already runs this check at its end; running it again is how you confirm later.
+Options that pick the source (`--ref`, `--repo`, `--src-dir`) must be repeated on `--check`;
+`--check` compares the installed copy with the build of that `--ref` (default `main`). Add
+any option from the table below to both commands, e.g. `--src-dir "$HOME/src/opc-skills"`.
 
 Installer options (path A):
 
@@ -190,6 +195,8 @@ commit are recorded in `$STATE_DIR/plugin-data/local.fanyi/install.json`.
 | `Refusing to install into the live T3 install` | `STATE_DIR` is `~/.t3/userdata`. Get the user's agreement, add `--allow-live-install`. |
 | `State directory does not exist` | Wrong row in step 1, or T3 never ran with that home. |
 | `… exists and is not local.fanyi; not touching it.` | Another plugin uses the folder. Resolve by hand; the installer will not overwrite it. |
+| `git clone` / `git fetch` fails (`Could not resolve host`, `Operation not permitted`) | No network to github.com, or the agent's sandbox blocks writing the checkout. Fix the environment (network, or run outside the sandbox / pick a writable `--src-dir`), delete the half-made `--src-dir`, rerun the same command. |
+| `$REF not found` / `couldn't find remote ref` | The `--ref` does not exist on `--repo`. |
 | `Note: no plugins-state.json here yet` | This T3 has not run with the plugin API with this home. Expected for a trial or staged install (step 2); otherwise check step 2. |
 | Plugin `error` mentions compilation | The T3 build's plugin API changed. Report the error and the T3 commit. |
 | Replies show `Translation failed: HTTP 401` | Wrong or missing API key (step 5). |
