@@ -19,47 +19,55 @@ when to stop. An agent can follow it from top to bottom.
 3. Run every check below and report its real output. If a step's success line does not
    appear, stop and report the step, the command and its error; do not work around it.
 
-## Step 0 — Preconditions
-
-Run:
+## Step 0 — Tools
 
 ```bash
 git --version   # needs 2.25 or newer
 node -v         # needs v18.3 or newer
 ```
 
-T3 must be a build that **has the plugin API** of
-[pingdotgg/t3code#40222](https://github.com/pingdotgg/t3code/pull/40222) (marked experimental).
-Stock T3 releases do not load plugins. Ways to tell, any one is enough:
+Success: both print a version at or above the minimum. Otherwise stop: the installer needs both.
 
-- the app has **Settings > Plugins**;
-- an agent running inside T3 has the MCP tools `plugins_list` and `plugins_set_enabled`;
-- in a source checkout, `apps/server/src/plugins/PluginService.ts` exists;
-- `<state-dir>/plugins-state.json` exists (written once such a server has run).
+## Step 1 — Set `STATE_DIR`
 
-If none holds, stop: tell the user this T3 cannot load plugins yet.
+`STATE_DIR` is the T3 server's data folder: the one that holds its `statev2.sqlite`. Every
+later command uses it.
 
-## Step 1 — Pick the state directory
-
-The state directory is the T3 server's data folder: the one that holds its `statev2.sqlite`.
-
-| How T3 runs | `--state-dir` |
+| Situation | `STATE_DIR` |
 | --- | --- |
 | Desktop app or `t3` command | `${T3CODE_HOME:-$HOME/.t3}/userdata` (the installer's default) |
 | `vp run dev --home-dir <dir>` (source checkout) | `<dir>/userdata` |
 | Other dev setups | whichever of `<home>/userdata` or `<home>/dev` holds `statev2.sqlite` |
-
-Check:
+| Trial in an isolated home `<home>` | `<home>/userdata` |
 
 ```bash
 STATE_DIR="${T3CODE_HOME:-$HOME/.t3}/userdata"   # or the row above that applies
 test -f "$STATE_DIR/statev2.sqlite" && echo "state dir ok: $STATE_DIR"
 ```
 
-Success: `state dir ok: …`. If nothing prints, T3 has not run with that home yet, or the path
-is wrong; stop. If it resolves to `~/.t3/userdata`, ask the user before step 2.
+Success: `state dir ok: …`. If nothing prints, T3 has not run with that home yet or the path is
+wrong; stop. If `STATE_DIR` is `~/.t3/userdata` (the user's live T3), ask the user before step 3.
 
-## Step 2 — Install from GitHub
+## Step 2 — Does this T3 load plugins?
+
+The plugin only runs in a T3 build that has the plugin API of
+[pingdotgg/t3code#40222](https://github.com/pingdotgg/t3code/pull/40222) (marked experimental).
+Stock T3 releases ignore it. Any one of these means yes:
+
+- the app has **Settings > Plugins**;
+- an agent running inside T3 has the MCP tools `plugins_list` and `plugins_set_enabled`;
+- in a source checkout, `apps/server/src/plugins/PluginService.ts` exists;
+- `$STATE_DIR/plugins-state.json` exists (written once such a server has run with this home).
+
+Decide:
+
+- **Yes** → continue.
+- **No, and this is the user's real T3** → stop and tell the user this T3 cannot load plugins.
+- **No, but this is a trial in an isolated home, or the user asked to stage the plugin for a
+  plugin-capable T3 they will run with this home later** → continue. The installer prints
+  `Note: no plugins-state.json here yet`; that is expected here. Steps 4–6 wait until that T3 runs.
+
+## Step 3 — Install from GitHub
 
 **A. One command** (macOS, Linux, WSL):
 
@@ -68,11 +76,34 @@ curl -fsSL https://raw.githubusercontent.com/xidongyuandong/opc-skills/main/t3-p
   | bash -s -- --state-dir "$STATE_DIR" --language zh-Hans
 ```
 
-Add `--allow-live-install` when `STATE_DIR` is `~/.t3/userdata` and the user agreed. Add
-`--dry-run` first to see what would change. `--language` takes a BCP 47 tag (`zh-Hans`,
-`zh-Hant`, `ja`, `ko`, `es`, …); leave it out to choose later in settings.
+Then verify the installed copy (path A's check command, written out in full):
 
-Success output ends with:
+```bash
+curl -fsSL https://raw.githubusercontent.com/xidongyuandong/opc-skills/main/t3-plugins/t3-fanyi/scripts/install-from-github.sh \
+  | bash -s -- --state-dir "$STATE_DIR" --check
+```
+
+The install already runs this check at its end; running it again is how you confirm later.
+
+Installer options (path A):
+
+| Option | Meaning |
+| --- | --- |
+| `--state-dir DIR` | where to install (default `${T3CODE_HOME:-~/.t3}/userdata`) |
+| `--language TAG` | seed the translation language: `zh-Hans`, `zh-Hant`, `ja`, `ko`, `es`, … (BCP 47) |
+| `--enable-translation` | seed translation as on (it still needs an API key, step 5) |
+| `--allow-live-install` | required when `STATE_DIR` is `~/.t3/userdata`; add only after the user agrees |
+| `--dry-run` | print what would change and change nothing in `STATE_DIR` |
+| `--ref REF` | branch, tag or commit to install (default `main`) |
+| `--repo URL` | repository (default `https://github.com/xidongyuandong/opc-skills.git`) |
+| `--src-dir DIR` | where the sparse checkout is kept (default `${XDG_CACHE_HOME:-~/.cache}/t3-fanyi/opc-skills`) |
+| `--check` | only verify an installed copy against the build of `--ref` |
+| `--uninstall` [`--purge-data`] | remove the plugin [and its settings, key and saved translations] |
+
+Settings are written only when `--language` or `--enable-translation` is given; installing,
+upgrading or checking without them keeps the saved settings and API key.
+
+Success output of the install ends with:
 
 ```
 Installed local.fanyi to <state-dir>/plugins/local.fanyi.
@@ -92,12 +123,14 @@ node t3-plugins/t3-fanyi/scripts/install.mjs --state-dir "$STATE_DIR" --language
 node t3-plugins/t3-fanyi/scripts/install.mjs --state-dir "$STATE_DIR" --check
 ```
 
-Success: the last command prints `OK: local.fanyi … files match the build.`
+Success: the last command prints `OK: local.fanyi … files match the build.` `install.mjs`
+takes the same `--state-dir`, `--language`, `--enable-translation`, `--allow-live-install`,
+`--dry-run`, `--check`, `--uninstall` and `--purge-data` options.
 
-Exit codes: `0` ok; `1` failed check or a conflicting folder (nothing was overwritten); `2`
-usage error, missing state dir, or refused live install.
+Exit codes (both paths): `0` ok; `1` failed check or a conflicting folder (nothing was
+overwritten); `2` usage error, missing state dir, or refused live install.
 
-## Step 3 — Enable and trust the plugin in T3
+## Step 4 — Enable and trust the plugin in T3
 
 New plugins start **disabled**. Either:
 
@@ -108,10 +141,10 @@ New plugins start **disabled**. Either:
   `status: "active"` with no `error`. The **Trust this version** click in each client is still
   the user's; tell them to do it.
 
-If T3 was running during step 2 and the plugin is not listed, call `plugins_reload` with
+If T3 was running during step 3 and the plugin is not listed, call `plugins_reload` with
 `{"id": "local.fanyi"}`, or use **Refresh** in Settings > Plugins.
 
-## Step 4 — Configure
+## Step 5 — Configure
 
 Open the **Translation** settings page (the plugin adds it to Settings), then:
 
@@ -123,7 +156,7 @@ Open the **Translation** settings page (the plugin adds it to Settings), then:
 
 Any OpenAI-compatible Chat Completions API works.
 
-## Step 5 — Verify it works
+## Step 6 — Verify it works
 
 As an agent inside T3, call `plugins_invoke` with
 `{"id": "local.fanyi", "method": "settings.get"}`. Expected: `enabled: true`, your `language`,
@@ -137,16 +170,18 @@ Then the user sends a prompt in their language in any thread:
 ## Upgrade, check, uninstall
 
 ```bash
-# upgrade to the latest main (or --ref <tag|commit>); keeps settings and the key
-curl -fsSL https://raw.githubusercontent.com/xidongyuandong/opc-skills/main/t3-plugins/t3-fanyi/scripts/install-from-github.sh | bash -s -- --state-dir "$STATE_DIR"
-# verify the installed copy against a ref
-… | bash -s -- --state-dir "$STATE_DIR" --check
+URL=https://raw.githubusercontent.com/xidongyuandong/opc-skills/main/t3-plugins/t3-fanyi/scripts/install-from-github.sh
+# upgrade to the latest main (add --ref <tag|commit> to pin); keeps settings and the key
+curl -fsSL "$URL" | bash -s -- --state-dir "$STATE_DIR"
+# verify the installed copy against main's build
+curl -fsSL "$URL" | bash -s -- --state-dir "$STATE_DIR" --check
 # remove the plugin (add --purge-data to also delete settings, key and saved translations)
-… | bash -s -- --state-dir "$STATE_DIR" --uninstall
+curl -fsSL "$URL" | bash -s -- --state-dir "$STATE_DIR" --uninstall
 ```
 
-After an upgrade, T3 asks each client to trust the new version again. The installed commit is
-recorded in `<state-dir>/plugin-data/local.fanyi/install.json`.
+Add `--allow-live-install` to upgrade or uninstall when `STATE_DIR` is `~/.t3/userdata`. After
+an upgrade, T3 asks each client to trust the new version again. The installed repo, ref and
+commit are recorded in `$STATE_DIR/plugin-data/local.fanyi/install.json`.
 
 ## Troubleshooting
 
@@ -155,9 +190,9 @@ recorded in `<state-dir>/plugin-data/local.fanyi/install.json`.
 | `Refusing to install into the live T3 install` | `STATE_DIR` is `~/.t3/userdata`. Get the user's agreement, add `--allow-live-install`. |
 | `State directory does not exist` | Wrong row in step 1, or T3 never ran with that home. |
 | `… exists and is not local.fanyi; not touching it.` | Another plugin uses the folder. Resolve by hand; the installer will not overwrite it. |
-| `Note: no plugins-state.json here yet` | This T3 has not run with the plugin API. Check step 0. |
+| `Note: no plugins-state.json here yet` | This T3 has not run with the plugin API with this home. Expected for a trial or staged install (step 2); otherwise check step 2. |
 | Plugin `error` mentions compilation | The T3 build's plugin API changed. Report the error and the T3 commit. |
-| Replies show `Translation failed: HTTP 401` | Wrong or missing API key (step 4). |
+| Replies show `Translation failed: HTTP 401` | Wrong or missing API key (step 5). |
 | `t3-fanyi: provider session service not found` in the server log | The T3 build lacks the service this plugin wraps; prompts are sent as typed, replies still translate. |
 
 ## What this does not do
