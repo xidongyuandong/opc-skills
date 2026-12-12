@@ -74,7 +74,7 @@ check runs in the independent `Documentation integrity` CI job and before other 
 The legacy internal repository remote is:
 
 ```bash
-https://gitlab.chehejia.com/zhengyuyu/marketplace-zxgc.git
+https://<your-gitlab-host>/<namespace>/<marketplace-repo>.git
 ```
 
 Submit local marketplace changes after validation, branch creation, commit, push, and GitLab issue/MR creation:
@@ -240,20 +240,20 @@ real profiles, credentials, subscription URLs or private sidecars.
 Default report repository:
 
 ```text
-https://gitlab.chehejia.com/ep/ai/ai-coding-zxgc-managment.git
+https://<your-gitlab-host>/<group>/<task-report-repo>.git
 ```
 
 Default GitLab report URL pattern:
 
 ```text
-https://gitlab.chehejia.com/ep/ai/ai-coding-zxgc-managment/-/blob/master/{username}/{YYYY-MM-DD-HH}-{task-title}.md
+https://<your-gitlab-host>/<group>/<task-report-repo>/-/blob/master/{username}/{YYYY-MM-DD-HH}-{task-title}.md
 ```
 
 Runtime configuration is local to each machine:
 
 ```bash
-export TASK2ZXGC_REPO_URL="https://gitlab.chehejia.com/ep/ai/ai-coding-zxgc-managment.git"
-export TASK2ZXGC_REPO_DIR="${CODEX_HOME:-$HOME/.codex}/task2zxgc/ai-coding-zxgc-managment"
+export TASK2ZXGC_REPO_URL="https://<your-gitlab-host>/<group>/<task-report-repo>.git"
+export TASK2ZXGC_REPO_DIR="${CODEX_HOME:-$HOME/.codex}/task2zxgc/task-report-repo"
 export TASK2ZXGC_USERNAME="$(git config user.name 2>/dev/null || whoami)"
 ```
 

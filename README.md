@@ -69,7 +69,7 @@ python3 -m unittest discover -s tests -v
 旧版内部仓库的远端地址为：
 
 ```bash
-https://gitlab.chehejia.com/zhengyuyu/marketplace-zxgc.git
+https://<your-gitlab-host>/<namespace>/<marketplace-repo>.git
 ```
 
 以下流程会验证本地技能市场改动、创建分支、提交、推送，并创建 GitLab 议题或合并请求（MR）：
@@ -226,20 +226,20 @@ python3 -m unittest discover -s plugins/opc-skills/skills/clash-verge-add-static
 默认报告仓库：
 
 ```text
-https://gitlab.chehejia.com/ep/ai/ai-coding-zxgc-managment.git
+https://<your-gitlab-host>/<group>/<task-report-repo>.git
 ```
 
 默认 GitLab 报告 URL 格式：
 
 ```text
-https://gitlab.chehejia.com/ep/ai/ai-coding-zxgc-managment/-/blob/master/{username}/{YYYY-MM-DD-HH}-{task-title}.md
+https://<your-gitlab-host>/<group>/<task-report-repo>/-/blob/master/{username}/{YYYY-MM-DD-HH}-{task-title}.md
 ```
 
 运行时配置保存在每台机器本地：
 
 ```bash
-export TASK2ZXGC_REPO_URL="https://gitlab.chehejia.com/ep/ai/ai-coding-zxgc-managment.git"
-export TASK2ZXGC_REPO_DIR="${CODEX_HOME:-$HOME/.codex}/task2zxgc/ai-coding-zxgc-managment"
+export TASK2ZXGC_REPO_URL="https://<your-gitlab-host>/<group>/<task-report-repo>.git"
+export TASK2ZXGC_REPO_DIR="${CODEX_HOME:-$HOME/.codex}/task2zxgc/task-report-repo"
 export TASK2ZXGC_USERNAME="$(git config user.name 2>/dev/null || whoami)"
 ```
 

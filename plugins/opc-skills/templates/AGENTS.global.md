@@ -34,7 +34,7 @@
 
 ## Python / uv
 
-- In Li Auto / lixiang Python repositories, prefer `uv` for Python versions, dependencies, virtualenvs, tests, and scripts when the task touches Python execution, dependency management, Docker/CI, or packaging.
+- In Python repositories, prefer `uv` for Python versions, dependencies, virtualenvs, tests, and scripts when the task touches Python execution, dependency management, Docker/CI, or packaging.
 - Before changing Python dependencies or running dependency commands, inspect the nearest `pyproject.toml`, `uv.lock`, and relevant `docs/总结/*uv*.md` or dependency summary.
 - Treat per-subproject `pyproject.toml + uv.lock` as normal unless a top-level uv workspace is explicit. Run `uv sync`, `uv run pytest`, and `uv run <script>` from the target subproject so `[tool.uv.sources]` relative paths resolve correctly.
 - Prefer company Artifactory-backed indexes and Python download mirrors for internal packages. In containers with a suitable Python already installed, avoid runtime Python downloads with `UV_PYTHON_DOWNLOADS=never`, `UV_PYTHON`, and `--python` when appropriate.
