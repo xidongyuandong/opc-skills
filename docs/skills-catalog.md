@@ -1,12 +1,12 @@
 # opc-skills Skills Catalog
 
-This catalog summarizes the packaged skills under the legacy-compatible `plugins/marketplace-zxgc/skills` path. The source of truth for each workflow remains that skill's `SKILL.md`; this file is the marketplace-level discovery view.
+This catalog summarizes the packaged skills under the legacy-compatible `plugins/opc-skills/skills` path. The source of truth for each workflow remains that skill's `SKILL.md`; this file is the marketplace-level discovery view.
 
 ## Catalog Rules
 
 - Every packaged skill directory must contain `SKILL.md`.
 - Every packaged skill should appear in this catalog exactly once.
-- Default sync is controlled by `plugins/marketplace-zxgc/scripts/sync-skills.sh`.
+- Default sync is controlled by `plugins/opc-skills/scripts/sync-skills.sh`.
 - Opt-in skills may be packaged without being active on target machines by default.
 - Compatibility aliases should route to the maintained parent workflow instead of duplicating behavior.
 
@@ -23,7 +23,7 @@ Only these entries are available in this public snapshot. This table and both RE
 | `engineer-router` | No | Route tasks with explicit project/workspace context. |
 | `firecrawl-recursive-site` | No | Bounded site crawl for topic-relevant pages with a coverage ledger; provide a topic, direction and seed URL, get included, missed and failed lists. |
 | `fix-issues-switch-codex-login-method` | No | Preview or switch the model provider recorded in local unarchived Codex sessions (rollout first line plus SQLite index) to the current `config.toml` `model_provider`, so old sessions stop using the previous provider after a login-method change; same-byte-length guard, per-session commit, re-preview verification. |
-| `marketplace-zxgc` | Yes | Maintain this local Codex marketplace pack, including skills, AGENTS templates, hooks, install scripts and validation. |
+| `opc-skills` | Yes | Maintain this local Codex marketplace pack, including skills, AGENTS templates, hooks, install scripts and validation. |
 | `multi-agent-orchestrator` | No | Coordinate dependency waves, file ownership and acceptance. |
 | `paper-llm-wiki` | No | Compile papers and technical documents into a maintainable wiki that keeps contradictions and tradeoffs; provide a corpus, get a queryable, lint-checked wiki. |
 | `read-wechat-articles` | No | Read and save WeChat Official Account articles with source receipts; provide article links, get Markdown, original HTML and metadata. |
@@ -81,7 +81,7 @@ The public marketplace direction is `opc-skills`. The `marketplace-zxgc` and `ta
 
 ## 可选的多智能体协作
 
-- [engineer-router](../plugins/marketplace-zxgc/skills/engineer-router/SKILL.md)：通用职责路由和显式工作区上下文。
-- [multi-agent-orchestrator](../plugins/marketplace-zxgc/skills/multi-agent-orchestrator/SKILL.md)：依赖波次、文件冲突控制与验收。
+- [engineer-router](../plugins/opc-skills/skills/engineer-router/SKILL.md)：通用职责路由和显式工作区上下文。
+- [multi-agent-orchestrator](../plugins/opc-skills/skills/multi-agent-orchestrator/SKILL.md)：依赖波次、文件冲突控制与验收。
 - 现有 requirement-to-plan 与 code-exec 共用交接说明和唯一可配置模型策略。
 - [配置四技能协作包](multi-agent-setup.md)。说明与 Markdown 产物默认使用简体中文。

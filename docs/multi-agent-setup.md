@@ -6,7 +6,7 @@
 
 ## 将四个技能安装为同级目录
 
-从 `plugins/marketplace-zxgc/skills/` 将以下目录复制到所选技能根目录：`engineer-router`、`requirement-to-plan`、`code-exec`、`multi-agent-orchestrator`。
+从 `plugins/opc-skills/skills/` 将以下目录复制到所选技能根目录：`engineer-router`、`requirement-to-plan`、`code-exec`、`multi-agent-orchestrator`。
 
 保留目录名和随附的脚本、参考说明及测试。更新前备份已有安装并审阅差异；本包没有自动覆盖用户技能的安装器。仅在仓库内试用时，可直接使用当前目录。需要 Python 3.9+。
 
@@ -29,7 +29,7 @@
 在仓库根目录运行以下命令，示例中的 shell 变量仅用于本次调用：
 
 ```bash
-skills_root="$PWD/plugins/marketplace-zxgc/skills"
+skills_root="$PWD/plugins/opc-skills/skills"
 python3 "$skills_root/engineer-router/scripts/route_engineer_task.py" \
   'Inspect two independent documentation files' --workspace "$PWD" \
   --product-line shared > /tmp/opc-example-context.json
@@ -49,10 +49,10 @@ python3 "$skills_root/multi-agent-orchestrator/scripts/orchestrate.py" \
 ## 不调用模型的验证
 
 ```bash
-python3 -m pytest plugins/marketplace-zxgc/skills/engineer-router/tests \
-  plugins/marketplace-zxgc/skills/code-exec/tests \
-  plugins/marketplace-zxgc/skills/requirement-to-plan/tests \
-  plugins/marketplace-zxgc/skills/multi-agent-orchestrator/tests
+python3 -m pytest plugins/opc-skills/skills/engineer-router/tests \
+  plugins/opc-skills/skills/code-exec/tests \
+  plugins/opc-skills/skills/requirement-to-plan/tests \
+  plugins/opc-skills/skills/multi-agent-orchestrator/tests
 ```
 
 测试证明确定性合同成立，不证明 LLM 质量或 token 节省。真实工具烟测及配对用量评测需在使用者环境进行。仓库旧版 `validate-pack.sh` 可能因缺失既有 marketplace 文件而中止；本包不补建这些无关文件，也不宣称整包安装已验证。

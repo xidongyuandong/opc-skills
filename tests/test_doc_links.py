@@ -88,7 +88,7 @@ class LinkTests(unittest.TestCase):
         self.assertEqual(self.scan(), ([], 0))
 
     def test_autolink_and_inventory_escape_are_reported(self):
-        self.write('plugins/marketplace-zxgc/skills/new/SKILL.md')
+        self.write('plugins/opc-skills/skills/new/SKILL.md')
         self.write('README.md', '<https://github.com/xidongyuandong/opc-skills/blob/main/absent.md>\n[outside](../outside.md)')
         self.write('README.en.md', '[bad](https://[invalid)')
         self.assertTrue(any('absent.md' in e for e in self.scan()[0]))
@@ -97,8 +97,8 @@ class LinkTests(unittest.TestCase):
         self.assertTrue(any('invalid' in e for e in errors))
 
     def test_inventory_missing_extra_and_duplicates(self):
-        self.write('plugins/marketplace-zxgc/skills/new/SKILL.md')
-        row = '| [new](plugins/marketplace-zxgc/skills/new/SKILL.md) | useful |\n'
+        self.write('plugins/opc-skills/skills/new/SKILL.md')
+        row = '| [new](plugins/opc-skills/skills/new/SKILL.md) | useful |\n'
         for name in ('README.md', 'README.en.md'):
             self.write(name, row)
         self.write('docs/skills-catalog.md', '## Packaged Skills\n| `new` | No | useful |\n## Historical\n| `old` | No | historical |')

@@ -6,10 +6,10 @@ OPC local Codex marketplace.
 
 This repository packages OPC personal/user-level Codex assets as a marketplace:
 
-- `plugins/marketplace-zxgc/skills/`: selected custom skills
-- `plugins/marketplace-zxgc/templates/`: AGENTS.md, rules, and configuration templates
-- `plugins/marketplace-zxgc/hooks/`: hook scripts
-- `plugins/marketplace-zxgc/scripts/`: install, sync, and validation scripts
+- `plugins/opc-skills/skills/`: selected custom skills
+- `plugins/opc-skills/templates/`: AGENTS.md, rules, and configuration templates
+- `plugins/opc-skills/hooks/`: hook scripts
+- `plugins/opc-skills/scripts/`: install, sync, and validation scripts
 - `.agents/plugins/marketplace.json`: marketplace catalog
 
 It is intentionally local-first. Do not add auth files, tokens, cookies, private keys, or raw credential output.
@@ -18,8 +18,8 @@ It is intentionally local-first. Do not add auth files, tokens, cookies, private
 
 This public repository is published as `opc-skills`. Some runtime identifiers are intentionally still legacy-compatible:
 
-- local source directory examples may still use `marketplace-zxgc`;
-- plugin and skill paths may still use `plugins/marketplace-zxgc`;
+- repository directories no longer use `zxgc`: the plugin lives in `plugins/opc-skills`, the maintenance skill is `opc-skills`, and clone examples use `$HOME/opc-skills`;
+- the plugin registration name `marketplace-zxgc` is unchanged, so commands such as `codex plugin marketplace upgrade marketplace-zxgc` keep working;
 - environment variables such as `MARKETPLACE_ZXGC_HOME` and `ZXGC_SKILLS` remain supported;
 - the `task2zxgc` application name remains unchanged for compatibility.
 
@@ -28,7 +28,7 @@ Do not rename those runtime identifiers without a separate migration plan.
 ## Install On Other Machines
 
 The legacy full installation guide and automatic installer are not included in this
-public snapshot. For current installation options, use the [plugin README](plugins/marketplace-zxgc/README.md),
+public snapshot. For current installation options, use the [plugin README](plugins/opc-skills/README.md),
 the [multi-agent setup guide](docs/multi-agent-setup.md), or the static-IP instructions below.
 These are separate entry points, not replacements for an unavailable automatic installer.
 The [skills catalog](docs/skills-catalog.md) separates packaged skills from historical names.
@@ -42,7 +42,7 @@ For maintainers and agents that need to inspect this marketplace quickly:
 ## Register With Codex
 
 ```bash
-codex plugin marketplace add "$HOME/marketplace-zxgc"
+codex plugin marketplace add "$HOME/opc-skills"
 ```
 
 Upgrade after edits:
@@ -54,7 +54,7 @@ codex plugin marketplace upgrade marketplace-zxgc
 ## Validate
 
 ```bash
-"$HOME/marketplace-zxgc/plugins/marketplace-zxgc/scripts/validate-pack.sh"
+"$HOME/opc-skills/plugins/opc-skills/scripts/validate-pack.sh"
 ```
 
 
@@ -80,8 +80,8 @@ https://<your-gitlab-host>/<namespace>/<marketplace-repo>.git
 Submit local marketplace changes after validation, branch creation, commit, push, and GitLab issue/MR creation:
 
 ```bash
-"$HOME/marketplace-zxgc/scripts/auto-submit-marketplace-change.sh" --dry-run --title "update marketplace"
-"$HOME/marketplace-zxgc/scripts/auto-submit-marketplace-change.sh" --apply --title "update marketplace"
+"$HOME/opc-skills/scripts/auto-submit-marketplace-change.sh" --dry-run --title "update marketplace"
+"$HOME/opc-skills/scripts/auto-submit-marketplace-change.sh" --apply --title "update marketplace"
 ```
 
 The script discovers the repository root from its own path, infers a content-based branch, and uses the packaged `code-refactor` auto-merge-request helper. For GitLab authentication, use one of:
@@ -96,7 +96,7 @@ Do not commit local env files, tokens, cookies, private keys, or raw credential 
 For a simple fallback that only commits and pushes the current branch, use:
 
 ```bash
-"$HOME/marketplace-zxgc/scripts/push-marketplace.sh"
+"$HOME/opc-skills/scripts/push-marketplace.sh"
 ```
 
 ## Safe Install Actions
@@ -104,25 +104,25 @@ For a simple fallback that only commits and pushes the current branch, use:
 Preview skill sync:
 
 ```bash
-"$HOME/marketplace-zxgc/plugins/marketplace-zxgc/scripts/sync-skills.sh" --dry-run
+"$HOME/opc-skills/plugins/opc-skills/scripts/sync-skills.sh" --dry-run
 ```
 
 Preview AGENTS.md install:
 
 ```bash
-"$HOME/marketplace-zxgc/plugins/marketplace-zxgc/scripts/install-agents-md.sh" --mode replace
+"$HOME/opc-skills/plugins/opc-skills/scripts/install-agents-md.sh" --mode replace
 ```
 
 Preview hooks install:
 
 ```bash
-"$HOME/marketplace-zxgc/plugins/marketplace-zxgc/scripts/install-hooks.sh" --dry-run
+"$HOME/opc-skills/plugins/opc-skills/scripts/install-hooks.sh" --dry-run
 ```
 
 Preview rules install:
 
 ```bash
-"$HOME/marketplace-zxgc/plugins/marketplace-zxgc/scripts/install-rules.sh" --dry-run
+"$HOME/opc-skills/plugins/opc-skills/scripts/install-rules.sh" --dry-run
 ```
 
 Rules templates are curated for portable user-level behavior. Local absolute paths and repository-specific commands should stay in local configuration or be expressed as reusable guidance before packaging.
@@ -135,20 +135,20 @@ Available skills and historical entries are separated using the current reposito
 
 | Skill | Function, value and usage |
 |---|---|
-| [engineer-router](plugins/marketplace-zxgc/skills/engineer-router/SKILL.md) | Bind project scope for safer handoffs; provide a task, project ID and workspace. |
-| [requirement-to-plan](plugins/marketplace-zxgc/skills/requirement-to-plan/SKILL.md) | Turn requirements into a verifiable plan; provide a goal or spec to compare options. |
-| [code-exec](plugins/marketplace-zxgc/skills/code-exec/SKILL.md) | Implement and verify approved scope; provide the confirmed plan and execution approval. |
-| [multi-agent-orchestrator](plugins/marketplace-zxgc/skills/multi-agent-orchestrator/SKILL.md) | Coordinate dependencies and retries; provide workflow and context to compute ready waves. |
-| [self-improvement-session](plugins/marketplace-zxgc/skills/self-improvement-session/SKILL.md) | Learn from outcomes or corrections; provide evidence, then approve behavior changes separately. |
-| [marketplace-zxgc](plugins/marketplace-zxgc/skills/marketplace-zxgc/SKILL.md) | Maintain pack consistency; request updates, sync or validation from the cloned repository. |
-| [clash-verge-add-static-ip](plugins/marketplace-zxgc/skills/clash-verge-add-static-ip/SKILL.md) | Self-contained static-IP workflow; check installation first, then provide profile and proxy details. No sibling skill needed. |
-| [ssh-to-socks5](plugins/marketplace-zxgc/skills/ssh-to-socks5/SKILL.md) | Deploy or troubleshoot a server-side SOCKS5 over authorized SSH; verify auth, rejection and real exit with a read-only probe. |
-| [fix-issues-switch-codex-login-method](plugins/marketplace-zxgc/skills/fix-issues-switch-codex-login-method/SKILL.md) | After switching Codex login method or provider, move unarchived local sessions (all or by UUID) to the current `model_provider`; preview first, apply only when authorized, then re-verify. |
-| [deep-research](plugins/marketplace-zxgc/skills/deep-research/SKILL.md) | Multi-source research with citation tracking, evidence persistence and claim-level checks; provide a question and scope, get a cited report and source registry. |
-| [paper-llm-wiki](plugins/marketplace-zxgc/skills/paper-llm-wiki/SKILL.md) | Compile papers and technical documents into a maintainable wiki that keeps contradictions and tradeoffs; provide a corpus, get a queryable, lint-checked wiki. |
-| [firecrawl-recursive-site](plugins/marketplace-zxgc/skills/firecrawl-recursive-site/SKILL.md) | Bounded site crawl for topic-relevant pages with a coverage ledger; provide a topic, direction and seed URL, get included, missed and failed lists. |
-| [read-wechat-articles](plugins/marketplace-zxgc/skills/read-wechat-articles/SKILL.md) | Read and save WeChat Official Account articles with source receipts; provide article links, get Markdown, original HTML and metadata. |
-| [agent-reach](plugins/marketplace-zxgc/skills/agent-reach/SKILL.md) | Search and read content across many platforms; provide a platform and keywords or a link; some channels need your own login or proxy setup. |
+| [engineer-router](plugins/opc-skills/skills/engineer-router/SKILL.md) | Bind project scope for safer handoffs; provide a task, project ID and workspace. |
+| [requirement-to-plan](plugins/opc-skills/skills/requirement-to-plan/SKILL.md) | Turn requirements into a verifiable plan; provide a goal or spec to compare options. |
+| [code-exec](plugins/opc-skills/skills/code-exec/SKILL.md) | Implement and verify approved scope; provide the confirmed plan and execution approval. |
+| [multi-agent-orchestrator](plugins/opc-skills/skills/multi-agent-orchestrator/SKILL.md) | Coordinate dependencies and retries; provide workflow and context to compute ready waves. |
+| [self-improvement-session](plugins/opc-skills/skills/self-improvement-session/SKILL.md) | Learn from outcomes or corrections; provide evidence, then approve behavior changes separately. |
+| [opc-skills](plugins/opc-skills/skills/opc-skills/SKILL.md) | Maintain pack consistency; request updates, sync or validation from the cloned repository. |
+| [clash-verge-add-static-ip](plugins/opc-skills/skills/clash-verge-add-static-ip/SKILL.md) | Self-contained static-IP workflow; check installation first, then provide profile and proxy details. No sibling skill needed. |
+| [ssh-to-socks5](plugins/opc-skills/skills/ssh-to-socks5/SKILL.md) | Deploy or troubleshoot a server-side SOCKS5 over authorized SSH; verify auth, rejection and real exit with a read-only probe. |
+| [fix-issues-switch-codex-login-method](plugins/opc-skills/skills/fix-issues-switch-codex-login-method/SKILL.md) | After switching Codex login method or provider, move unarchived local sessions (all or by UUID) to the current `model_provider`; preview first, apply only when authorized, then re-verify. |
+| [deep-research](plugins/opc-skills/skills/deep-research/SKILL.md) | Multi-source research with citation tracking, evidence persistence and claim-level checks; provide a question and scope, get a cited report and source registry. |
+| [paper-llm-wiki](plugins/opc-skills/skills/paper-llm-wiki/SKILL.md) | Compile papers and technical documents into a maintainable wiki that keeps contradictions and tradeoffs; provide a corpus, get a queryable, lint-checked wiki. |
+| [firecrawl-recursive-site](plugins/opc-skills/skills/firecrawl-recursive-site/SKILL.md) | Bounded site crawl for topic-relevant pages with a coverage ledger; provide a topic, direction and seed URL, get included, missed and failed lists. |
+| [read-wechat-articles](plugins/opc-skills/skills/read-wechat-articles/SKILL.md) | Read and save WeChat Official Account articles with source receipts; provide article links, get Markdown, original HTML and metadata. |
+| [agent-reach](plugins/opc-skills/skills/agent-reach/SKILL.md) | Search and read content across many platforms; provide a platform and keywords or a link; some channels need your own login or proxy setup. |
 
 ### Historical entries (not shipped in the current repository)
 
@@ -193,7 +193,7 @@ The following describes historical packaging and sync design; it does not establ
 
 `task2zxgc` is kept marketplace-local as the single source of truth. It is not synced into `~/.codex/skills` by default.
 `kg-code` is packaged for multi-repository code graph create/query work and is synced explicitly when needed, not by default. Its helper can auto-install missing dependent skills from this marketplace pack; `c250` is packaged to support that opt-in dependency path and is not part of the default sync set.
-`agent-memory-mcp` is packaged with its MCP server source but is opt-in because installation writes a target-local `config.toml` MCP block. Use `plugins/marketplace-zxgc/scripts/install-agent-memory-mcp.sh` on each target machine.
+`agent-memory-mcp` is packaged with its MCP server source but is opt-in because installation writes a target-local `config.toml` MCP block. Use `plugins/opc-skills/scripts/install-agent-memory-mcp.sh` on each target machine.
 
 Skill sync backs up replaced skills under `$CODEX_HOME/backups/skills/<timestamp>/` and also moves known deprecated skill stubs out of the active skills directory.
 
@@ -209,13 +209,13 @@ Install this single self-contained directory (fresh installation only):
 
 ```bash
 mkdir -p "${CODEX_HOME:-$HOME/.codex}/skills"
-cp -R plugins/marketplace-zxgc/skills/clash-verge-add-static-ip "${CODEX_HOME:-$HOME/.codex}/skills/"
+cp -R plugins/opc-skills/skills/clash-verge-add-static-ip "${CODEX_HOME:-$HOME/.codex}/skills/"
 ```
 
 Back up an existing destination before updating. Builders, templates and tests are bundled;
 no sibling skill is required. Python 3.9+ runs the read-only probe, Ruby runs builders,
 and Node.js runs composition and regression tests. Default sync settings are unchanged.
-Previous users should follow the [migration guide](plugins/marketplace-zxgc/skills/clash-verge-add-static-ip/references/migration.md):
+Previous users should follow the [migration guide](plugins/opc-skills/skills/clash-verge-add-static-ip/references/migration.md):
 back up, verify the new directory alone, update callers, and only then decide whether to remove the old copy.
 
 Example: “Use `$clash-verge-add-static-ip` with my profile path and private proxy reference.
@@ -224,7 +224,7 @@ Create a Singapore subscription without switching my current connection.”
 Offline verification from the repository root:
 
 ```bash
-python3 -m unittest discover -s plugins/marketplace-zxgc/skills/clash-verge-add-static-ip/tests -v
+python3 -m unittest discover -s plugins/opc-skills/skills/clash-verge-add-static-ip/tests -v
 ```
 
 Tests cover an isolated copy and synthetic installation states. They do not prove real
@@ -260,7 +260,7 @@ export TASK2ZXGC_USERNAME="$(git config user.name 2>/dev/null || whoami)"
 Manual flow:
 
 ```bash
-TASK2ZXGC_SCRIPT="${MARKETPLACE_ZXGC_HOME:-$HOME/marketplace-zxgc}/plugins/marketplace-zxgc/skills/task2zxgc/scripts/task2zxgc.py"
+TASK2ZXGC_SCRIPT="${MARKETPLACE_ZXGC_HOME:-$HOME/opc-skills}/plugins/opc-skills/skills/task2zxgc/scripts/task2zxgc.py"
 python3 "$TASK2ZXGC_SCRIPT" --dump-context > /tmp/task2zxgc-context.json
 python3 "$TASK2ZXGC_SCRIPT" --dry-run --agent-summary-file /tmp/task2zxgc-summary.json
 python3 "$TASK2ZXGC_SCRIPT" --push --agent-summary-file /tmp/task2zxgc-summary.json
