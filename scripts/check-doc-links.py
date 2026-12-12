@@ -192,7 +192,7 @@ def inventory_errors(label: str, names: list[str], actual: set[str]) -> list[str
 
 def check_inventory(root: Path, repository: str = 'xidongyuandong/opc-skills') -> list[str]:
     root = root.resolve()
-    base = root / 'plugins/marketplace-zxgc/skills'
+    base = root / 'plugins/opc-skills/skills'
     directories = {p.name for p in base.iterdir() if p.is_dir()} if base.is_dir() else set()
     actual = {name for name in directories if (base / name / 'SKILL.md').is_file()}
     errors = [f'packaged directory missing SKILL.md: {name}' for name in sorted(directories - actual)]
@@ -214,7 +214,7 @@ def check_inventory(root: Path, repository: str = 'xidongyuandong/opc-skills') -
                     errors.append(f'{name}: outside repository: {url}')
                     continue
                 relative = target.relative_to(root).as_posix()
-                match = re.fullmatch(r'plugins/marketplace-zxgc/skills/([^/]+)/SKILL\.md', relative)
+                match = re.fullmatch(r'plugins/opc-skills/skills/([^/]+)/SKILL\.md', relative)
                 if match:
                     names.append(match.group(1))
             except (OSError, ValueError):

@@ -1,9 +1,9 @@
 ---
-name: marketplace-zxgc
-description: Maintain the local OPC/opc-skills Codex marketplace plugin pack while preserving legacy marketplace-zxgc runtime identifiers, including packaged skills, AGENTS.md templates, hook scripts, install scripts, catalog docs, and validation. Use when asked to update, install, sync, validate, rename, or explain marketplace-zxgc/opc-skills.
+name: opc-skills
+description: Maintain the local OPC/opc-skills Codex marketplace plugin pack while preserving legacy marketplace-zxgc runtime identifiers (plugin registration name, env vars), including packaged skills, AGENTS.md templates, hook scripts, install scripts, catalog docs, and validation. Use when asked to update, install, sync, validate, rename, or explain marketplace-zxgc/opc-skills.
 ---
 
-# Marketplace OPC / marketplace-zxgc
+# Marketplace OPC / opc-skills
 
 Use this skill to operate the local marketplace pack from the current cloned repository path.
 
@@ -24,14 +24,14 @@ Do not blindly replace every `zxgc` or `ZXGC` occurrence with `opc` or `OPC`. Fi
 
 Preserve these legacy/runtime identifiers unless a separate migration plan explicitly covers install compatibility, target-machine paths, skill discovery, and rollback:
 
-- `marketplace-zxgc`
-- `plugins/marketplace-zxgc`
-- plugin package `name`
+- plugin package and marketplace registration `name` (`marketplace-zxgc`)
 - `MARKETPLACE_ZXGC_HOME`
 - `ZXGC_SKILLS`
 - `task2zxgc`
 
 If a rename request says `zxgc -> opc`, use the default policy `public-facing opc + legacy/runtime compatibility`: update user-visible docs and display metadata, keep runtime identifiers stable, then document the remaining legacy names as intentional compatibility anchors.
+
+Repository directories no longer contain `zxgc`: the plugin directory is `plugins/opc-skills` and this skill's directory and name are `opc-skills`. Do not reintroduce `zxgc` into directory names.
 
 ## What This Plugin Must Not Own
 
@@ -57,7 +57,7 @@ From the plugin root:
 From the marketplace root:
 
 ```bash
-codex plugin marketplace add "$HOME/marketplace-zxgc"
+codex plugin marketplace add "$HOME/opc-skills"
 codex plugin marketplace upgrade marketplace-zxgc
 codex plugin marketplace remove marketplace-zxgc
 ./scripts/auto-submit-marketplace-change.sh --dry-run --title "update marketplace"
@@ -68,7 +68,7 @@ Prefer `./scripts/install-marketplace-zxgc.sh --dry-run` and then `--apply` for 
 
 ## Update Workflow
 
-1. Copy or edit assets inside `plugins/marketplace-zxgc/`.
+1. Copy or edit assets inside `plugins/opc-skills/`.
 2. Keep plugin metadata and `docs/skills-catalog.md` in sync with added capabilities.
    Adding a new packaged skill or capability does not imply it should be installed by default. Before adding any new skill to `scripts/sync-skills.sh` `DEFAULT_SKILLS`, or otherwise making it active on target machines, get explicit human confirmation for that exact default-sync change.
 3. When editing operation docs, classify each step as automated, parameterized, web-console manual, credential/manual, or destructive/manual before writing labels.
@@ -84,11 +84,11 @@ Before writing a custom catalog generator or checker, search existing local tool
 
 Minimum workflow:
 
-1. Scan `plugins/marketplace-zxgc/skills/*/SKILL.md`.
+1. Scan `plugins/opc-skills/skills/*/SKILL.md`.
 2. Ensure every packaged skill directory appears exactly once in `docs/skills-catalog.md`.
 3. Keep each catalog row aligned with the skill's `name`, description, and current default-sync or opt-in policy.
-4. Cross-check default-sync claims against `plugins/marketplace-zxgc/scripts/sync-skills.sh`.
-5. Run `plugins/marketplace-zxgc/scripts/validate-pack.sh`.
+4. Cross-check default-sync claims against `plugins/opc-skills/scripts/sync-skills.sh`.
+5. Run `plugins/opc-skills/scripts/validate-pack.sh`.
 
 Longer term, prefer a small generator/checker that reads `SKILL.md` metadata and fails validation on missing or duplicate catalog entries. Do not block urgent marketplace PRs on that generator if the current manual catalog check passes.
 
