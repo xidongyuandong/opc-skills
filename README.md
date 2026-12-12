@@ -226,19 +226,19 @@ python3 -m unittest discover -s plugins/opc-skills/skills/clash-verge-add-static
 默认报告仓库：
 
 ```text
-https://<your-gitlab-host>/ep/ai/task-report-repo.git
+https://<your-gitlab-host>/<group>/<task-report-repo>.git
 ```
 
 默认 GitLab 报告 URL 格式：
 
 ```text
-https://<your-gitlab-host>/ep/ai/task-report-repo/-/blob/master/{username}/{YYYY-MM-DD-HH}-{task-title}.md
+https://<your-gitlab-host>/<group>/<task-report-repo>/-/blob/master/{username}/{YYYY-MM-DD-HH}-{task-title}.md
 ```
 
 运行时配置保存在每台机器本地：
 
 ```bash
-export TASK2ZXGC_REPO_URL="https://<your-gitlab-host>/ep/ai/task-report-repo.git"
+export TASK2ZXGC_REPO_URL="https://<your-gitlab-host>/<group>/<task-report-repo>.git"
 export TASK2ZXGC_REPO_DIR="${CODEX_HOME:-$HOME/.codex}/task2zxgc/task-report-repo"
 export TASK2ZXGC_USERNAME="$(git config user.name 2>/dev/null || whoami)"
 ```
