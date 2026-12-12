@@ -10,7 +10,7 @@ usage() {
 Usage:
   install-rules.sh [--dry-run|--apply] [--target PATH] [--source PATH]
 
-Installs the marketplace-zxgc rules template with a timestamped backup.
+Installs the opc-skills rules template with a timestamped backup.
 The template is intentionally curated and does not mirror local runtime rules.
 EOF
 }

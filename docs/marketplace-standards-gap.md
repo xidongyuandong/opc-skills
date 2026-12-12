@@ -2,7 +2,7 @@
 
 This document compares the local `opc-skills` repository with public skills marketplace patterns and records the smallest useful improvements.
 
-Some runtime paths still use legacy `marketplace-zxgc` identifiers. This task treats those as compatibility names, not public branding.
+Runtime paths and identifiers use the `opc-skills` / `opc` naming throughout.
 
 ## References
 
@@ -39,7 +39,6 @@ Some runtime paths still use legacy `marketplace-zxgc` identifiers. This task tr
 
 | Gap | Recommended handling |
 |---|---|
-| Full runtime rename is not complete. | Keep `marketplace-zxgc`, `MARKETPLACE_ZXGC_HOME`, `ZXGC_SKILLS`, and `task2zxgc` as legacy identifiers until a separate migration plan covers compatibility. |
 | Skill catalog is currently hand-maintained. | Keep validate-pack coverage check. If the pack grows quickly, add a generator script that derives catalog rows from `SKILL.md` metadata. |
 | Existing worktree contains many modified/deleted files unrelated to this task. | Keep this task's diff scoped to docs, README pointers and validation checks; do not revert unrelated files. |
 | Security scanning is limited to regex-style secret detection. | For public release, add dependency/security checks appropriate to scripts and packaged tools. |

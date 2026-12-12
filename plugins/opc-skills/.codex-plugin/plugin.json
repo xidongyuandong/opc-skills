@@ -1,5 +1,5 @@
 {
-  "name": "marketplace-zxgc",
+  "name": "opc-skills",
   "version": "0.1.0",
   "description": "Personal Codex capability pack for OPC workflows: custom skills, AGENTS templates, hooks, and maintenance scripts.",
   "author": {
@@ -24,7 +24,7 @@
   "interface": {
     "displayName": "OPC Agent Pack",
     "shortDescription": "Custom Codex skills, hooks, scripts, and AGENTS templates",
-    "longDescription": "A local-first plugin pack that turns OPC personal Codex workflows into a maintainable marketplace asset. It packages selected custom skills, learning hooks, AGENTS.md templates, and safe install/sync scripts without including secrets or auth files. Runtime identifiers such as marketplace-zxgc are preserved for compatibility.",
+    "longDescription": "A local-first plugin pack that turns OPC personal Codex workflows into a maintainable marketplace asset. It packages selected custom skills, learning hooks, AGENTS.md templates, and safe install/sync scripts without including secrets or auth files.",
     "developerName": "OPC",
     "category": "Developer Tools",
     "capabilities": [

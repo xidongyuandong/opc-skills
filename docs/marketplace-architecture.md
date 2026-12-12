@@ -2,7 +2,7 @@
 
 This document maps how the local-first `opc-skills` repository is wired. It is intended for agents and maintainers who need to inspect, validate, install, or extend the marketplace without rediscovering the repository shape from scratch.
 
-The public repository and marketplace direction are `opc-skills`. Several runtime paths and identifiers still use the legacy `marketplace-zxgc` name for compatibility; they are called out as legacy/runtime names below.
+The repository, plugin registration name, scripts and environment variables all use the `opc-skills` / `opc` naming.
 
 ## System Map
 
@@ -19,7 +19,7 @@ flowchart TD
   Tools["tools/agentMemory"]
   Docs["README.md, docs/*, 技能介绍.md"]
   Validate["plugins/opc-skills/scripts/validate-pack.sh"]
-  Install["scripts/install-marketplace-zxgc.sh"]
+  Install["scripts/install-opc-skills.sh"]
   Sync["plugins/opc-skills/scripts/sync-skills.sh"]
   Target["target Codex home"]
   Backup["$CODEX_HOME/backups/skills/<timestamp>"]
@@ -47,8 +47,8 @@ flowchart TD
 | Area | Path | Owned by marketplace | Notes |
 |---|---|---|---|
 | Marketplace catalog | `.agents/plugins/marketplace.json` | Yes | Points Codex marketplace discovery at the bundled plugin. |
-| Plugin metadata | `plugins/opc-skills/.codex-plugin/plugin.json` | Yes | Public-facing plugin metadata, skill path, hooks, MCP and app manifests. Path is legacy-compatible. |
-| Skills | `plugins/opc-skills/skills/*/SKILL.md` | Yes | Packaged skills. Packaging a skill is separate from default activation on target machines. Path is legacy-compatible. |
+| Plugin metadata | `plugins/opc-skills/.codex-plugin/plugin.json` | Yes | Public-facing plugin metadata, skill path, hooks, MCP and app manifests. |
+| Skills | `plugins/opc-skills/skills/*/SKILL.md` | Yes | Packaged skills. Packaging a skill is separate from default activation on target machines. |
 | Default sync policy | `plugins/opc-skills/scripts/sync-skills.sh` | Yes | `DEFAULT_SKILLS` controls which packaged skills become active by default. Adding a skill here requires explicit confirmation. |
 | Install scripts | `scripts/*.sh`, `plugins/opc-skills/scripts/*.sh` | Yes | Dry-run/apply scripts for registration, sync, hooks, rules, AGENTS template and optional MCP. |
 | Templates | `plugins/opc-skills/templates/**` | Yes | Portable, secret-free user-level templates only. Do not mirror raw local runtime rules. |
@@ -61,9 +61,9 @@ flowchart TD
 
 ### Install or refresh marketplace
 
-1. Run `scripts/install-marketplace-zxgc.sh --dry-run`.
+1. Run `scripts/install-opc-skills.sh --dry-run`.
 2. Review marketplace registration, skill sync, rules, AGENTS and hooks actions.
-3. Run `scripts/install-marketplace-zxgc.sh --apply` only after the dry run is acceptable.
+3. Run `scripts/install-opc-skills.sh --apply` only after the dry run is acceptable.
 4. The installer calls validation and delegates packaged asset operations to plugin scripts.
 
 ### Validate pack
@@ -97,7 +97,7 @@ Common patterns relevant to `opc-skills`:
 |---|---|---|
 | Discoverable entrypoint | README lists commands, skills, install options and supported agents. | Root README and plugin README point to architecture, catalog and install guide. |
 | Skill metadata | Skills expose `SKILL.md` with name/description and usage conditions. | Each packaged skill has `SKILL.md`; catalog summarizes names and use cases. |
-| Install paths | Repos describe global/project install and agent-specific locations. | Installer scripts use `$MARKETPLACE_ZXGC_HOME` and `$CODEX_HOME`; optional MCP remains explicit. |
+| Install paths | Repos describe global/project install and agent-specific locations. | Installer scripts use `$OPC_SKILLS_HOME` and `$CODEX_HOME`; optional MCP remains explicit. |
 | Validation | Public packs expose validation or contribution checks. | `validate-pack.sh` enforces manifests, script syntax, documentation, catalog coverage and secret scan. |
 | Safety | Public registries warn users to review skills and sources before install. | Local pack is secret-free, local-first and requires dry-run/apply for target writes. |
-| Single source of truth | Installers prefer canonical copies or controlled sync. | Packaged skills live under the legacy-compatible `plugins/opc-skills/skills`; default activation is separately controlled by `DEFAULT_SKILLS`. |
+| Single source of truth | Installers prefer canonical copies or controlled sync. | Packaged skills live under `plugins/opc-skills/skills`; default activation is separately controlled by `DEFAULT_SKILLS`. |

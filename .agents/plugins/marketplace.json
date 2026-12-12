@@ -1,11 +1,11 @@
 {
-  "name": "marketplace-zxgc",
+  "name": "opc-skills",
   "interface": {
     "displayName": "OPC Agent Marketplace"
   },
   "plugins": [
     {
-      "name": "marketplace-zxgc",
+      "name": "opc-skills",
       "source": {
         "source": "local",
         "path": "./plugins/opc-skills"
