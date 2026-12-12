@@ -8,7 +8,7 @@
       "name": "marketplace-zxgc",
       "source": {
         "source": "local",
-        "path": "./plugins/marketplace-zxgc"
+        "path": "./plugins/opc-skills"
       },
       "policy": {
         "installation": "AVAILABLE",

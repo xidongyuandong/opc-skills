@@ -17,7 +17,7 @@ It intentionally excludes authentication files, tokens, cookies, private keys, a
 
 ## Legacy Runtime Names
 
-The public marketplace name is `opc-skills`. The current plugin directory, several scripts, and environment variables still use `marketplace-zxgc` / `ZXGC` as legacy runtime identifiers. Keep those names unless a separate compatibility migration is planned.
+The public marketplace name is `opc-skills`. Repository directories no longer use `zxgc`: the plugin lives in `plugins/opc-skills` and the maintenance skill is `opc-skills`. The plugin registration name `marketplace-zxgc`, some script names, and environment variables such as `MARKETPLACE_ZXGC_HOME` / `ZXGC_SKILLS` remain legacy runtime identifiers. Keep those names unless a separate compatibility migration is planned.
 
 ## Optional MCP: agentMemory
 
@@ -29,7 +29,7 @@ Install on a target machine:
 CODEX_HOME="${CODEX_HOME:-$HOME/.codex}" \
 AGENT_MEMORY_PROJECT_ID="${AGENT_MEMORY_PROJECT_ID:-$(whoami)-agent-memory}" \
 AGENT_MEMORY_WORKSPACE="${AGENT_MEMORY_WORKSPACE:-$HOME}" \
-"$MARKETPLACE_ZXGC_HOME/plugins/marketplace-zxgc/scripts/install-agent-memory-mcp.sh" --apply
+"$MARKETPLACE_ZXGC_HOME/plugins/opc-skills/scripts/install-agent-memory-mcp.sh" --apply
 ```
 
 c250:
@@ -38,7 +38,7 @@ c250:
 CODEX_HOME=/data/jenkins/.codex/home \
 AGENT_MEMORY_PROJECT_ID=c250-jenkins-home \
 AGENT_MEMORY_WORKSPACE=/data/jenkins \
-/data/jenkins/marketplace-zxgc/plugins/marketplace-zxgc/scripts/install-agent-memory-mcp.sh --apply
+/data/jenkins/opc-skills/plugins/opc-skills/scripts/install-agent-memory-mcp.sh --apply
 ```
 
 ## Install On Other Machines
@@ -56,7 +56,7 @@ For repository maintainers, see the repository-level marketplace docs:
 From any shell:
 
 ```bash
-codex plugin marketplace add "$HOME/marketplace-zxgc"
+codex plugin marketplace add "$HOME/opc-skills"
 ```
 
 Upgrade after edits:
@@ -68,7 +68,7 @@ codex plugin marketplace upgrade marketplace-zxgc
 ## Validate
 
 ```bash
-"$HOME/marketplace-zxgc/plugins/marketplace-zxgc/scripts/validate-pack.sh"
+"$HOME/opc-skills/plugins/opc-skills/scripts/validate-pack.sh"
 ```
 
 ## Sync Packaged Skills
@@ -76,13 +76,13 @@ codex plugin marketplace upgrade marketplace-zxgc
 Dry run:
 
 ```bash
-"$HOME/marketplace-zxgc/plugins/marketplace-zxgc/scripts/sync-skills.sh" --dry-run
+"$HOME/opc-skills/plugins/opc-skills/scripts/sync-skills.sh" --dry-run
 ```
 
 Apply:
 
 ```bash
-"$HOME/marketplace-zxgc/plugins/marketplace-zxgc/scripts/sync-skills.sh" --apply
+"$HOME/opc-skills/plugins/opc-skills/scripts/sync-skills.sh" --apply
 ```
 
 `code-refactor` is included in the default sync set with its `commands/` references so each subcommand can load the required procedure file.
@@ -148,7 +148,7 @@ export TASK2ZXGC_USERNAME="$(git config user.name 2>/dev/null || whoami)"
 Manual flow:
 
 ```bash
-TASK2ZXGC_SCRIPT="${MARKETPLACE_ZXGC_HOME:-$HOME/marketplace-zxgc}/plugins/marketplace-zxgc/skills/task2zxgc/scripts/task2zxgc.py"
+TASK2ZXGC_SCRIPT="${MARKETPLACE_ZXGC_HOME:-$HOME/opc-skills}/plugins/opc-skills/skills/task2zxgc/scripts/task2zxgc.py"
 python3 "$TASK2ZXGC_SCRIPT" --dump-context > /tmp/task2zxgc-context.json
 python3 "$TASK2ZXGC_SCRIPT" --dry-run --agent-summary-file /tmp/task2zxgc-summary.json
 python3 "$TASK2ZXGC_SCRIPT" --push --agent-summary-file /tmp/task2zxgc-summary.json
@@ -161,7 +161,7 @@ Limit skills:
 
 ```bash
 ZXGC_SKILLS="marketplace-zxgc session-self-improvement" \
-  "$HOME/marketplace-zxgc/plugins/marketplace-zxgc/scripts/sync-skills.sh" --apply
+  "$HOME/opc-skills/plugins/opc-skills/scripts/sync-skills.sh" --apply
 ```
 
 ## Install AGENTS.md Template
@@ -169,13 +169,13 @@ ZXGC_SKILLS="marketplace-zxgc session-self-improvement" \
 Preview:
 
 ```bash
-"$HOME/marketplace-zxgc/plugins/marketplace-zxgc/scripts/install-agents-md.sh" --mode replace
+"$HOME/opc-skills/plugins/opc-skills/scripts/install-agents-md.sh" --mode replace
 ```
 
 Apply with backup:
 
 ```bash
-"$HOME/marketplace-zxgc/plugins/marketplace-zxgc/scripts/install-agents-md.sh" --mode replace --yes
+"$HOME/opc-skills/plugins/opc-skills/scripts/install-agents-md.sh" --mode replace --yes
 ```
 
 ## Install Hooks
@@ -183,13 +183,13 @@ Apply with backup:
 Dry run:
 
 ```bash
-"$HOME/marketplace-zxgc/plugins/marketplace-zxgc/scripts/install-hooks.sh" --dry-run
+"$HOME/opc-skills/plugins/opc-skills/scripts/install-hooks.sh" --dry-run
 ```
 
 Apply with backup:
 
 ```bash
-"$HOME/marketplace-zxgc/plugins/marketplace-zxgc/scripts/install-hooks.sh" --apply
+"$HOME/opc-skills/plugins/opc-skills/scripts/install-hooks.sh" --apply
 ```
 
 ## Install Rules Template
@@ -200,11 +200,11 @@ Only portable user-level rules belong here. Absolute-path or repository-specific
 Dry run:
 
 ```bash
-"$HOME/marketplace-zxgc/plugins/marketplace-zxgc/scripts/install-rules.sh" --dry-run
+"$HOME/opc-skills/plugins/opc-skills/scripts/install-rules.sh" --dry-run
 ```
 
 Apply with backup:
 
 ```bash
-"$HOME/marketplace-zxgc/plugins/marketplace-zxgc/scripts/install-rules.sh" --apply
+"$HOME/opc-skills/plugins/opc-skills/scripts/install-rules.sh" --apply
 ```
