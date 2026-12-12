@@ -240,19 +240,19 @@ real profiles, credentials, subscription URLs or private sidecars.
 Default report repository:
 
 ```text
-https://<your-gitlab-host>/ep/ai/task-report-repo.git
+https://<your-gitlab-host>/<group>/<task-report-repo>.git
 ```
 
 Default GitLab report URL pattern:
 
 ```text
-https://<your-gitlab-host>/ep/ai/task-report-repo/-/blob/master/{username}/{YYYY-MM-DD-HH}-{task-title}.md
+https://<your-gitlab-host>/<group>/<task-report-repo>/-/blob/master/{username}/{YYYY-MM-DD-HH}-{task-title}.md
 ```
 
 Runtime configuration is local to each machine:
 
 ```bash
-export TASK2ZXGC_REPO_URL="https://<your-gitlab-host>/ep/ai/task-report-repo.git"
+export TASK2ZXGC_REPO_URL="https://<your-gitlab-host>/<group>/<task-report-repo>.git"
 export TASK2ZXGC_REPO_DIR="${CODEX_HOME:-$HOME/.codex}/task2zxgc/task-report-repo"
 export TASK2ZXGC_USERNAME="$(git config user.name 2>/dev/null || whoami)"
 ```

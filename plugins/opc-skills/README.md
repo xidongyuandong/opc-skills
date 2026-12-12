@@ -128,19 +128,19 @@ The algorithm engineering skill set is included in the default sync set:
 Default target:
 
 ```text
-https://<your-gitlab-host>/ep/ai/task-report-repo.git
+https://<your-gitlab-host>/<group>/<task-report-repo>.git
 ```
 
 Default GitLab URL pattern after push:
 
 ```text
-https://<your-gitlab-host>/ep/ai/task-report-repo/-/blob/master/{username}/{YYYY-MM-DD-HH}-{task-title}.md
+https://<your-gitlab-host>/<group>/<task-report-repo>/-/blob/master/{username}/{YYYY-MM-DD-HH}-{task-title}.md
 ```
 
 Use local environment variables for team machines:
 
 ```bash
-export TASK2ZXGC_REPO_URL="https://<your-gitlab-host>/ep/ai/task-report-repo.git"
+export TASK2ZXGC_REPO_URL="https://<your-gitlab-host>/<group>/<task-report-repo>.git"
 export TASK2ZXGC_REPO_DIR="${CODEX_HOME:-$HOME/.codex}/task2zxgc/task-report-repo"
 export TASK2ZXGC_USERNAME="$(git config user.name 2>/dev/null || whoami)"
 ```
