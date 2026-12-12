@@ -6,10 +6,10 @@ OPC 本地 Codex 技能市场。
 
 本仓库将 OPC 个人级、用户级 Codex 资源打包为技能市场：
 
-- `plugins/marketplace-zxgc/skills/`：精选自定义技能
-- `plugins/marketplace-zxgc/templates/`：AGENTS.md、规则和配置模板
-- `plugins/marketplace-zxgc/hooks/`：钩子脚本
-- `plugins/marketplace-zxgc/scripts/`：安装、同步和验证脚本
+- `plugins/opc-skills/skills/`：精选自定义技能
+- `plugins/opc-skills/templates/`：AGENTS.md、规则和配置模板
+- `plugins/opc-skills/hooks/`：钩子脚本
+- `plugins/opc-skills/scripts/`：安装、同步和验证脚本
 - `.agents/plugins/marketplace.json`：技能市场目录清单
 
 本仓库采用本地优先原则。请勿添加认证文件、令牌、Cookie、私钥或原始凭证输出。
@@ -18,8 +18,8 @@ OPC 本地 Codex 技能市场。
 
 本公开仓库以 `opc-skills` 为名发布。部分运行时标识有意保持旧版兼容：
 
-- 本地源码目录示例仍可能使用 `marketplace-zxgc`；
-- 插件和技能路径仍可能使用 `plugins/marketplace-zxgc`；
+- 仓库内目录已不再使用 `zxgc`：插件目录为 `plugins/opc-skills`，维护技能为 `opc-skills`，本地克隆示例目录为 `$HOME/opc-skills`；
+- 插件注册名 `marketplace-zxgc` 保持不变，`codex plugin marketplace upgrade marketplace-zxgc` 等命令照旧可用；
 - 继续支持 `MARKETPLACE_ZXGC_HOME`、`ZXGC_SKILLS` 等环境变量；
 - 为保持兼容，`task2zxgc` 应用名称保持不变。
 
@@ -27,7 +27,7 @@ OPC 本地 Codex 技能市场。
 
 ## 在其他机器上安装
 
-旧版完整安装指南和自动安装器未包含在当前公开仓库中。当前可用入口是[插件说明](plugins/marketplace-zxgc/README.md)、[多智能体配置指南](docs/multi-agent-setup.md)以及下方静态 IP 安装章节；各自适用范围不同，不能把它们当成缺失的自动安装器。
+旧版完整安装指南和自动安装器未包含在当前公开仓库中。当前可用入口是[插件说明](plugins/opc-skills/README.md)、[多智能体配置指南](docs/multi-agent-setup.md)以及下方静态 IP 安装章节；各自适用范围不同，不能把它们当成缺失的自动安装器。
 已提供与历史技能见[技能目录](docs/skills-catalog.md)。
 
 需要快速了解本技能市场的维护者和智能体可参考：
@@ -39,7 +39,7 @@ OPC 本地 Codex 技能市场。
 ## 注册到 Codex
 
 ```bash
-codex plugin marketplace add "$HOME/marketplace-zxgc"
+codex plugin marketplace add "$HOME/opc-skills"
 ```
 
 修改后升级：
@@ -51,7 +51,7 @@ codex plugin marketplace upgrade marketplace-zxgc
 ## 验证
 
 ```bash
-"$HOME/marketplace-zxgc/plugins/marketplace-zxgc/scripts/validate-pack.sh"
+"$HOME/opc-skills/plugins/opc-skills/scripts/validate-pack.sh"
 ```
 
 
@@ -75,8 +75,8 @@ https://gitlab.chehejia.com/zhengyuyu/marketplace-zxgc.git
 以下流程会验证本地技能市场改动、创建分支、提交、推送，并创建 GitLab 议题或合并请求（MR）：
 
 ```bash
-"$HOME/marketplace-zxgc/scripts/auto-submit-marketplace-change.sh" --dry-run --title "update marketplace"
-"$HOME/marketplace-zxgc/scripts/auto-submit-marketplace-change.sh" --apply --title "update marketplace"
+"$HOME/opc-skills/scripts/auto-submit-marketplace-change.sh" --dry-run --title "update marketplace"
+"$HOME/opc-skills/scripts/auto-submit-marketplace-change.sh" --apply --title "update marketplace"
 ```
 
 脚本根据自身路径定位仓库根目录，按内容推导分支名，并使用已打包的 `code-refactor` 自动创建合并请求辅助工具。GitLab 认证可使用以下任一方式：
@@ -91,7 +91,7 @@ https://gitlab.chehejia.com/zhengyuyu/marketplace-zxgc.git
 如果只需提交并推送当前分支，可使用以下简化备用方式：
 
 ```bash
-"$HOME/marketplace-zxgc/scripts/push-marketplace.sh"
+"$HOME/opc-skills/scripts/push-marketplace.sh"
 ```
 
 ## 安全安装操作
@@ -99,25 +99,25 @@ https://gitlab.chehejia.com/zhengyuyu/marketplace-zxgc.git
 预览技能同步：
 
 ```bash
-"$HOME/marketplace-zxgc/plugins/marketplace-zxgc/scripts/sync-skills.sh" --dry-run
+"$HOME/opc-skills/plugins/opc-skills/scripts/sync-skills.sh" --dry-run
 ```
 
 预览 AGENTS.md 安装：
 
 ```bash
-"$HOME/marketplace-zxgc/plugins/marketplace-zxgc/scripts/install-agents-md.sh" --mode replace
+"$HOME/opc-skills/plugins/opc-skills/scripts/install-agents-md.sh" --mode replace
 ```
 
 预览钩子安装：
 
 ```bash
-"$HOME/marketplace-zxgc/plugins/marketplace-zxgc/scripts/install-hooks.sh" --dry-run
+"$HOME/opc-skills/plugins/opc-skills/scripts/install-hooks.sh" --dry-run
 ```
 
 预览规则安装：
 
 ```bash
-"$HOME/marketplace-zxgc/plugins/marketplace-zxgc/scripts/install-rules.sh" --dry-run
+"$HOME/opc-skills/plugins/opc-skills/scripts/install-rules.sh" --dry-run
 ```
 
 规则模板经过筛选，用于可移植的用户级行为规范。本地绝对路径和特定仓库命令应保留在本地配置中，或在打包前改写为可复用的指导。
@@ -130,20 +130,20 @@ https://gitlab.chehejia.com/zhengyuyu/marketplace-zxgc.git
 
 | 技能 | 功能价值与用法 |
 |---|---|
-| [engineer-router](plugins/marketplace-zxgc/skills/engineer-router/SKILL.md) | 绑定项目工作区并建议职责，减少跨项目误操作；提供任务、项目标识和工作区路径调用。 |
-| [requirement-to-plan](plugins/marketplace-zxgc/skills/requirement-to-plan/SKILL.md) | 将模糊需求整理为可验收计划，减少返工；提供需求文件或目标，比较方案并生成待办。 |
-| [code-exec](plugins/marketplace-zxgc/skills/code-exec/SKILL.md) | 按已确认计划实现、测试和审查，控制改动范围；提供计划及执行授权，输出结果证据。 |
-| [multi-agent-orchestrator](plugins/marketplace-zxgc/skills/multi-agent-orchestrator/SKILL.md) | 按依赖与文件冲突安排协作，保留重试和验收；提供任务工作流及独立上下文，计算执行波次。 |
-| [self-improvement-session](plugins/marketplace-zxgc/skills/self-improvement-session/SKILL.md) | 复盘任务并归档可复用经验，减少重复错误；提供结果或纠偏记录，行为规则变更另行确认。 |
-| [marketplace-zxgc](plugins/marketplace-zxgc/skills/marketplace-zxgc/SKILL.md) | 维护技能包、目录和安装约定，保持兼容；在克隆仓库中提出更新、同步或校验需求。 |
-| [clash-verge-add-static-ip](plugins/marketplace-zxgc/skills/clash-verge-add-static-ip/SKILL.md) | 创建独立静态IP订阅并核验出口；先检查 Clash Verge 安装，再提供配置路径和代理资料；仅安装此目录。 |
-| [ssh-to-socks5](plugins/marketplace-zxgc/skills/ssh-to-socks5/SKILL.md) | 通过已授权 SSH 在云服务器上部署或排查可直连的 SOCKS5，并用只读探针验证认证、拒绝和实际出口；提供主机、端口和私有凭证位置。 |
-| [fix-issues-switch-codex-login-method](plugins/marketplace-zxgc/skills/fix-issues-switch-codex-login-method/SKILL.md) | 切换登录方式或服务商后，批量或按会话 UUID 把本机 Codex 未归档会话改到当前 config.toml 的 model_provider，修复旧会话沿用原服务商；先预览，授权后写入并复核。 |
-| [deep-research](plugins/marketplace-zxgc/skills/deep-research/SKILL.md) | 多来源调研并跟踪引用、留存证据、逐条核验主张，减少“有报告无依据”；提供调研问题与范围，输出带引用的报告和来源登记。 |
-| [paper-llm-wiki](plugins/marketplace-zxgc/skills/paper-llm-wiki/SKILL.md) | 把论文和技术文档编译成可维护的知识库，保留矛盾与取舍；提供论文或文档语料，生成可查询、可检查的 wiki。 |
-| [firecrawl-recursive-site](plugins/marketplace-zxgc/skills/firecrawl-recursive-site/SKILL.md) | 从种子网址有界采集主题相关页面并给出覆盖台账；提供主题、内容方向和种子 URL，输出已采、未采、失败清单。 |
-| [read-wechat-articles](plugins/marketplace-zxgc/skills/read-wechat-articles/SKILL.md) | 读取并保存微信公众号文章及来源回执；提供文章链接，输出 Markdown、原始 HTML 与元数据。 |
-| [agent-reach](plugins/marketplace-zxgc/skills/agent-reach/SKILL.md) | 统一搜索和读取多个平台内容；提供平台与关键词或链接，部分渠道需自行配置登录或代理。 |
+| [engineer-router](plugins/opc-skills/skills/engineer-router/SKILL.md) | 绑定项目工作区并建议职责，减少跨项目误操作；提供任务、项目标识和工作区路径调用。 |
+| [requirement-to-plan](plugins/opc-skills/skills/requirement-to-plan/SKILL.md) | 将模糊需求整理为可验收计划，减少返工；提供需求文件或目标，比较方案并生成待办。 |
+| [code-exec](plugins/opc-skills/skills/code-exec/SKILL.md) | 按已确认计划实现、测试和审查，控制改动范围；提供计划及执行授权，输出结果证据。 |
+| [multi-agent-orchestrator](plugins/opc-skills/skills/multi-agent-orchestrator/SKILL.md) | 按依赖与文件冲突安排协作，保留重试和验收；提供任务工作流及独立上下文，计算执行波次。 |
+| [self-improvement-session](plugins/opc-skills/skills/self-improvement-session/SKILL.md) | 复盘任务并归档可复用经验，减少重复错误；提供结果或纠偏记录，行为规则变更另行确认。 |
+| [opc-skills](plugins/opc-skills/skills/opc-skills/SKILL.md) | 维护技能包、目录和安装约定，保持兼容；在克隆仓库中提出更新、同步或校验需求。 |
+| [clash-verge-add-static-ip](plugins/opc-skills/skills/clash-verge-add-static-ip/SKILL.md) | 创建独立静态IP订阅并核验出口；先检查 Clash Verge 安装，再提供配置路径和代理资料；仅安装此目录。 |
+| [ssh-to-socks5](plugins/opc-skills/skills/ssh-to-socks5/SKILL.md) | 通过已授权 SSH 在云服务器上部署或排查可直连的 SOCKS5，并用只读探针验证认证、拒绝和实际出口；提供主机、端口和私有凭证位置。 |
+| [fix-issues-switch-codex-login-method](plugins/opc-skills/skills/fix-issues-switch-codex-login-method/SKILL.md) | 切换登录方式或服务商后，批量或按会话 UUID 把本机 Codex 未归档会话改到当前 config.toml 的 model_provider，修复旧会话沿用原服务商；先预览，授权后写入并复核。 |
+| [deep-research](plugins/opc-skills/skills/deep-research/SKILL.md) | 多来源调研并跟踪引用、留存证据、逐条核验主张，减少“有报告无依据”；提供调研问题与范围，输出带引用的报告和来源登记。 |
+| [paper-llm-wiki](plugins/opc-skills/skills/paper-llm-wiki/SKILL.md) | 把论文和技术文档编译成可维护的知识库，保留矛盾与取舍；提供论文或文档语料，生成可查询、可检查的 wiki。 |
+| [firecrawl-recursive-site](plugins/opc-skills/skills/firecrawl-recursive-site/SKILL.md) | 从种子网址有界采集主题相关页面并给出覆盖台账；提供主题、内容方向和种子 URL，输出已采、未采、失败清单。 |
+| [read-wechat-articles](plugins/opc-skills/skills/read-wechat-articles/SKILL.md) | 读取并保存微信公众号文章及来源回执；提供文章链接，输出 Markdown、原始 HTML 与元数据。 |
+| [agent-reach](plugins/opc-skills/skills/agent-reach/SKILL.md) | 统一搜索和读取多个平台内容；提供平台与关键词或链接，部分渠道需自行配置登录或代理。 |
 
 ### 历史清单（当前仓库未提供）
 
@@ -188,7 +188,7 @@ https://gitlab.chehejia.com/zhengyuyu/marketplace-zxgc.git
 
 `task2zxgc` 保留在技能市场本地，作为唯一真源，默认不同步到 `~/.codex/skills`。
 `kg-code` 用于跨仓库代码图谱的创建和查询，按需显式同步，默认不同步。其辅助工具可从本技能包自动安装缺失的依赖技能；打包 `c250` 是为了支持这条按需启用的依赖路径，它不属于默认同步集。
-`agent-memory-mcp` 随附 MCP 服务端源码，但需按需启用，因为安装会向目标机器本地的 `config.toml` 写入 MCP 配置块。请在每台目标机器上使用 `plugins/marketplace-zxgc/scripts/install-agent-memory-mcp.sh`。
+`agent-memory-mcp` 随附 MCP 服务端源码，但需按需启用，因为安装会向目标机器本地的 `config.toml` 写入 MCP 配置块。请在每台目标机器上使用 `plugins/opc-skills/scripts/install-agent-memory-mcp.sh`。
 
 技能同步会将被替换的技能备份到 `$CODEX_HOME/backups/skills/<timestamp>/`，并将已知废弃的技能占位目录移出当前启用的技能目录。
 
@@ -201,19 +201,19 @@ https://gitlab.chehejia.com/zhengyuyu/marketplace-zxgc.git
 
 ```bash
 mkdir -p "${CODEX_HOME:-$HOME/.codex}/skills"
-cp -R plugins/marketplace-zxgc/skills/clash-verge-add-static-ip "${CODEX_HOME:-$HOME/.codex}/skills/"
+cp -R plugins/opc-skills/skills/clash-verge-add-static-ip "${CODEX_HOME:-$HOME/.codex}/skills/"
 ```
 
 上述命令适用于全新安装。如果目标目录已存在，请先检查并备份。构建器、模板与回归均已内置，无需相邻技能或运行时下载核心代码。Python 3.9+ 用于只读安装探测，Ruby 用于构建器，Node.js 用于 sidecar 合成及回归。默认同步设置不变。
 
-旧双目录版本用户请按[迁移说明](plugins/marketplace-zxgc/skills/clash-verge-add-static-ip/references/migration.md)操作：备份两目录、单独验证新版、更新旧脚本路径，再检查自己的调用方并决定是否移除旧技能。本操作不会自动删除用户已安装的文件。
+旧双目录版本用户请按[迁移说明](plugins/opc-skills/skills/clash-verge-add-static-ip/references/migration.md)操作：备份两目录、单独验证新版、更新旧脚本路径，再检查自己的调用方并决定是否移除旧技能。本操作不会自动删除用户已安装的文件。
 
 示例：“使用 `$clash-verge-add-static-ip`，读取我的配置文件绝对路径和私有供应商参考文件。创建一个新加坡订阅，但不要切换我当前的连接。”
 
 在仓库根目录运行离线验证：
 
 ```bash
-python3 -m unittest discover -s plugins/marketplace-zxgc/skills/clash-verge-add-static-ip/tests -v
+python3 -m unittest discover -s plugins/opc-skills/skills/clash-verge-add-static-ip/tests -v
 ```
 
 测试会隔离复制这一个技能，运行两套核心回归及合成安装状态测试；不能证明三平台真实安装、应用启动、图形界面登记、供应商可访问、实际公网出口身份或 IP 长期稳定。探测器不会执行发现的二进制，文件证据也不是发行者身份鉴真。
@@ -246,7 +246,7 @@ export TASK2ZXGC_USERNAME="$(git config user.name 2>/dev/null || whoami)"
 手动流程：
 
 ```bash
-TASK2ZXGC_SCRIPT="${MARKETPLACE_ZXGC_HOME:-$HOME/marketplace-zxgc}/plugins/marketplace-zxgc/skills/task2zxgc/scripts/task2zxgc.py"
+TASK2ZXGC_SCRIPT="${MARKETPLACE_ZXGC_HOME:-$HOME/opc-skills}/plugins/opc-skills/skills/task2zxgc/scripts/task2zxgc.py"
 python3 "$TASK2ZXGC_SCRIPT" --dump-context > /tmp/task2zxgc-context.json
 python3 "$TASK2ZXGC_SCRIPT" --dry-run --agent-summary-file /tmp/task2zxgc-summary.json
 python3 "$TASK2ZXGC_SCRIPT" --push --agent-summary-file /tmp/task2zxgc-summary.json

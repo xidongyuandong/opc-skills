@@ -18,8 +18,8 @@ Some runtime paths still use legacy `marketplace-zxgc` identifiers. This task tr
 | Requirement | Current evidence |
 |---|---|
 | Marketplace manifest | `.agents/plugins/marketplace.json` points to the bundled local plugin. |
-| Plugin manifest | `plugins/marketplace-zxgc/.codex-plugin/plugin.json` declares metadata and skill/hook/MCP/app manifest paths. The path remains legacy-compatible. |
-| Skill directory convention | Packaged skills live under `plugins/marketplace-zxgc/skills/<skill>/SKILL.md`. The path remains legacy-compatible. |
+| Plugin manifest | `plugins/opc-skills/.codex-plugin/plugin.json` declares metadata and skill/hook/MCP/app manifest paths. The path remains legacy-compatible. |
+| Skill directory convention | Packaged skills live under `plugins/opc-skills/skills/<skill>/SKILL.md`. The path remains legacy-compatible. |
 | Local-first install path | Root README and plugin README document registration, sync, validation and install scripts. |
 | Dry-run/apply safety | Install, sync, hooks, rules and AGENTS scripts expose dry-run or explicit apply modes. |
 | Secret boundary | README and validate script reject obvious token-like values and warn against credentials. |

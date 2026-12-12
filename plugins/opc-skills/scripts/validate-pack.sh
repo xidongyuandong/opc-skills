@@ -95,7 +95,7 @@ if command -v rg >/dev/null 2>&1 && [ -f "$PLUGIN_ROOT/skills/task2zxgc/scripts/
 fi
 
 if command -v python3 >/dev/null 2>&1 && [ -f "$HOME/.codex/skills/.system/skill-creator/scripts/quick_validate.py" ]; then
-  python3 "$HOME/.codex/skills/.system/skill-creator/scripts/quick_validate.py" "$PLUGIN_ROOT/skills/marketplace-zxgc"
+  python3 "$HOME/.codex/skills/.system/skill-creator/scripts/quick_validate.py" "$PLUGIN_ROOT/skills/opc-skills"
 fi
 
 if command -v rg >/dev/null 2>&1; then
