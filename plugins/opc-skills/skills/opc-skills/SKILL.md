@@ -1,6 +1,6 @@
 ---
 name: opc-skills
-description: Maintain the local OPC/opc-skills Codex marketplace plugin pack while preserving legacy marketplace-zxgc runtime identifiers (plugin registration name, env vars), including packaged skills, AGENTS.md templates, hook scripts, install scripts, catalog docs, and validation. Use when asked to update, install, sync, validate, rename, or explain marketplace-zxgc/opc-skills.
+description: Maintain the local OPC/opc-skills Codex marketplace plugin pack, including packaged skills, AGENTS.md templates, hook scripts, install scripts, catalog docs, and validation. Use when asked to update, install, sync, validate, rename, or explain opc-skills.
 ---
 
 # Marketplace OPC / opc-skills
@@ -16,22 +16,9 @@ Use this skill to operate the local marketplace pack from the current cloned rep
 - Maintenance scripts under `scripts/`.
 - Marketplace metadata under `.agents/plugins/marketplace.json` and `.codex-plugin/plugin.json`.
 
-## Public Branding And Legacy Runtime Names
+## Public Branding And Runtime Names
 
-The public-facing marketplace direction is `OPC` / `opc-skills`. Prefer that naming in README files, architecture docs, standards docs, public descriptions, and display metadata.
-
-Do not blindly replace every `zxgc` or `ZXGC` occurrence with `opc` or `OPC`. First classify each occurrence as public-facing, compatibility/runtime, or historical evidence.
-
-Preserve these legacy/runtime identifiers unless a separate migration plan explicitly covers install compatibility, target-machine paths, skill discovery, and rollback:
-
-- plugin package and marketplace registration `name` (`marketplace-zxgc`)
-- `MARKETPLACE_ZXGC_HOME`
-- `ZXGC_SKILLS`
-- `task2zxgc`
-
-If a rename request says `zxgc -> opc`, use the default policy `public-facing opc + legacy/runtime compatibility`: update user-visible docs and display metadata, keep runtime identifiers stable, then document the remaining legacy names as intentional compatibility anchors.
-
-Repository directories no longer contain `zxgc`: the plugin directory is `plugins/opc-skills` and this skill's directory and name are `opc-skills`. Do not reintroduce `zxgc` into directory names.
+The marketplace uses `OPC` / `opc-skills` everywhere: repository directories, the plugin and marketplace registration name `opc-skills`, environment variables (`OPC_SKILLS_HOME`, `OPC_SKILLS_ENV_FILE`, `OPC_SKILLS`, `OPC_LINK_SKILLS`, `OPC_REMOVED_SKILLS`, `TASK2OPC_*`), the `task2opc` application and `scripts/install-opc-skills.sh`. Do not reintroduce the former internal codename in names, paths, identifiers or docs.
 
 ## What This Plugin Must Not Own
 
@@ -58,13 +45,13 @@ From the marketplace root:
 
 ```bash
 codex plugin marketplace add "$HOME/opc-skills"
-codex plugin marketplace upgrade marketplace-zxgc
-codex plugin marketplace remove marketplace-zxgc
+codex plugin marketplace upgrade opc-skills
+codex plugin marketplace remove opc-skills
 ./scripts/auto-submit-marketplace-change.sh --dry-run --title "update marketplace"
 ./scripts/auto-submit-marketplace-change.sh --apply --title "update marketplace"
 ```
 
-Prefer `./scripts/install-marketplace-zxgc.sh --dry-run` and then `--apply` for local marketplace refresh. Codex CLI plugin commands differ by version: some versions support installed plugin `add/list`, while newer local-marketplace flows only support `plugin marketplace add/upgrade/remove` and may reject `marketplace upgrade` for a local directory. The install script owns that compatibility check.
+Prefer `./scripts/install-opc-skills.sh --dry-run` and then `--apply` for local marketplace refresh. Codex CLI plugin commands differ by version: some versions support installed plugin `add/list`, while newer local-marketplace flows only support `plugin marketplace add/upgrade/remove` and may reject `marketplace upgrade` for a local directory. The install script owns that compatibility check.
 
 ## Update Workflow
 
@@ -73,7 +60,7 @@ Prefer `./scripts/install-marketplace-zxgc.sh --dry-run` and then `--apply` for 
    Adding a new packaged skill or capability does not imply it should be installed by default. Before adding any new skill to `scripts/sync-skills.sh` `DEFAULT_SKILLS`, or otherwise making it active on target machines, get explicit human confirmation for that exact default-sync change.
 3. When editing operation docs, classify each step as automated, parameterized, web-console manual, credential/manual, or destructive/manual before writing labels.
 4. Run `./scripts/validate-pack.sh`.
-5. Install or refresh the marketplace with `scripts/install-marketplace-zxgc.sh`; it performs marketplace registration, plugin-cache compatibility handling, skill/rule/hook sync, and verification.
+5. Install or refresh the marketplace with `scripts/install-opc-skills.sh`; it performs marketplace registration, plugin-cache compatibility handling, skill/rule/hook sync, and verification.
 6. Only run installation scripts with `--apply` after reviewing the dry run.
 
 ## Skills Catalog Workflow
@@ -95,8 +82,8 @@ Longer term, prefer a small generator/checker that reads `SKILL.md` metadata and
 ## Safety Rules
 
 - Back up before replacing `AGENTS.md`, `hooks.json`, or existing skills.
-- Treat marketplace skill additions in two stages: packaging is allowed after validation, but default synchronization/activation requires explicit human confirmation. Prefer optional `ZXGC_SKILLS=...` instructions for low-frequency or high-impact skills.
-- For OPC/opc-skills branding, preserve legacy runtime identifiers until an explicit migration plan is confirmed; avoid broad text replacement across scripts, env vars, plugin names, or task-specific skill names.
+- Treat marketplace skill additions in two stages: packaging is allowed after validation, but default synchronization/activation requires explicit human confirmation. Prefer optional `OPC_SKILLS=...` instructions for low-frequency or high-impact skills.
+- Keep runtime identifiers on the `opc` naming. Any further rename of scripts, env vars, plugin names or skill names needs an upgrade note for existing installs.
 - Keep skill backups outside the active skills directory, such as `$CODEX_HOME/backups/skills/<timestamp>/`, so old skill copies are not rediscovered.
 - For c250 user-level `AGENTS.md` sync, do not treat local as the only source of truth. Read both local and remote `AGENTS.md`, merge durable user-level constraints, write the merged result back to both sides, then verify hashes match. If a conflict cannot be safely resolved, preserve both versions in a reviewable merge artifact instead of overwriting either side.
 - Prefer managed templates and explicit scripts over free-form manual instructions.

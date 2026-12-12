@@ -14,16 +14,15 @@ OPC 本地 Codex 技能市场。
 
 本仓库采用本地优先原则。请勿添加认证文件、令牌、Cookie、私钥或原始凭证输出。
 
-## 旧版运行时名称
+## 运行时名称
 
-本公开仓库以 `opc-skills` 为名发布。部分运行时标识有意保持旧版兼容：
+仓库目录、插件与市场注册名、脚本、环境变量和应用名称统一使用 `opc`：
 
-- 仓库内目录已不再使用 `zxgc`：插件目录为 `plugins/opc-skills`，维护技能为 `opc-skills`，本地克隆示例目录为 `$HOME/opc-skills`；
-- 插件注册名 `marketplace-zxgc` 保持不变，`codex plugin marketplace upgrade marketplace-zxgc` 等命令照旧可用；
-- 继续支持 `MARKETPLACE_ZXGC_HOME`、`ZXGC_SKILLS` 等环境变量；
-- 为保持兼容，`task2zxgc` 应用名称保持不变。
+- 插件与市场注册名：`opc-skills`（例如 `codex plugin marketplace upgrade opc-skills`）；
+- 环境变量：`OPC_SKILLS_HOME`、`OPC_SKILLS_ENV_FILE`、`OPC_SKILLS`、`OPC_LINK_SKILLS`、`OPC_REMOVED_SKILLS`、`TASK2OPC_*`；
+- 任务报告应用：`task2opc`；安装脚本：`scripts/install-opc-skills.sh`。
 
-在没有独立迁移计划的情况下，请勿重命名这些运行时标识。
+从旧版本升级：旧名称不再被识别。请先移除旧的插件市场注册，再以 `opc-skills` 重新注册；把本机旧环境变量改为上述新名称；`AGENTS.md` 中旧的托管区块需手工删除后再运行 `install-agents-md.sh`。
 
 ## 在其他机器上安装
 
@@ -45,7 +44,7 @@ codex plugin marketplace add "$HOME/opc-skills"
 修改后升级：
 
 ```bash
-codex plugin marketplace upgrade marketplace-zxgc
+codex plugin marketplace upgrade opc-skills
 ```
 
 ## 验证
@@ -82,8 +81,8 @@ https://<your-gitlab-host>/<namespace>/<marketplace-repo>.git
 脚本根据自身路径定位仓库根目录，按内容推导分支名，并使用已打包的 `code-refactor` 自动创建合并请求辅助工具。GitLab 认证可使用以下任一方式：
 
 - 在 Shell 中导出 `GITLAB_PERSONAL_ACCESS_TOKEN` 或 `GITLAB_TOKEN`。
-- 将 `MARKETPLACE_ZXGC_ENV_FILE` 指向包含上述任一变量的本地环境文件。
-- 将本地环境文件存放在 `$HOME/.config/marketplace-zxgc/env` 或 `$HOME/.marketplace-zxgc.env`。
+- 将 `OPC_SKILLS_ENV_FILE` 指向包含上述任一变量的本地环境文件。
+- 将本地环境文件存放在 `$HOME/.config/opc-skills/env` 或 `$HOME/.opc-skills.env`。
 - 为 GitLab 远端配置 Git 凭证助手。
 
 请勿提交本地环境文件、令牌、Cookie、私钥或原始凭证输出。
@@ -174,7 +173,7 @@ https://<your-gitlab-host>/<namespace>/<marketplace-repo>.git
 | `algorithm-agent-trace-analysis` | 分析工具调用与代理轨迹，定位循环或协议故障；补齐技能后，提供脱敏轨迹和失败样例。 |
 | `kg-code` | 构建并查询代码图谱，加快定位和影响分析；补齐技能后，指定仓库索引或输入查询。 |
 | `agent-memory-mcp` | 提供持久记忆服务，支持跨会话检索；补齐服务与技能后，在目标机器配置MCP连接。 |
-| `task2zxgc` | 将会话整理为结构化报告，便于审阅追溯；补齐技能后先预览脱敏报告，获授权再推送。 |
+| `task2opc` | 将会话整理为结构化报告，便于审阅追溯；补齐技能后先预览脱敏报告，获授权再推送。 |
 
 通用的规划、执行与复盘链路打包为以下技能：
 
@@ -186,7 +185,7 @@ https://<your-gitlab-host>/<namespace>/<marketplace-repo>.git
 
 以下为历史打包与同步设计说明，不代表当前分支已包含相应技能或安装脚本。
 
-`task2zxgc` 保留在技能市场本地，作为唯一真源，默认不同步到 `~/.codex/skills`。
+`task2opc` 保留在技能市场本地，作为唯一真源，默认不同步到 `~/.codex/skills`。
 `kg-code` 用于跨仓库代码图谱的创建和查询，按需显式同步，默认不同步。其辅助工具可从本技能包自动安装缺失的依赖技能；打包 `c250` 是为了支持这条按需启用的依赖路径，它不属于默认同步集。
 `agent-memory-mcp` 随附 MCP 服务端源码，但需按需启用，因为安装会向目标机器本地的 `config.toml` 写入 MCP 配置块。请在每台目标机器上使用 `plugins/opc-skills/scripts/install-agent-memory-mcp.sh`。
 
@@ -219,9 +218,9 @@ python3 -m unittest discover -s plugins/opc-skills/skills/clash-verge-add-static
 测试会隔离复制这一个技能，运行两套核心回归及合成安装状态测试；不能证明三平台真实安装、应用启动、图形界面登记、供应商可访问、实际公网出口身份或 IP 长期稳定。探测器不会执行发现的二进制，文件证据也不是发行者身份鉴真。
 刷新时的名称冲突必须对照下载的源配置检查；当前核心逻辑不会自动拒绝此类冲突。绝不向本仓库加入真实配置文件、订阅 URL、凭证或生成的私有 sidecar 文件。
 
-## 应用：task2zxgc
+## 应用：task2opc
 
-`task2zxgc` 将当前 Codex 会话导出为结构化任务报告，并推送到配置的报告仓库。报告包含独立的 `用户原始输入` 章节，用于存放经过脱敏的需求文件摘录、命令行提示词和用户聊天消息，便于审查者评估用户是否提供了有效的任务上下文。
+`task2opc` 将当前 Codex 会话导出为结构化任务报告，并推送到配置的报告仓库。报告包含独立的 `用户原始输入` 章节，用于存放经过脱敏的需求文件摘录、命令行提示词和用户聊天消息，便于审查者评估用户是否提供了有效的任务上下文。
 
 默认报告仓库：
 
@@ -238,21 +237,21 @@ https://<your-gitlab-host>/<group>/<task-report-repo>/-/blob/master/{username}/{
 运行时配置保存在每台机器本地：
 
 ```bash
-export TASK2ZXGC_REPO_URL="https://<your-gitlab-host>/<group>/<task-report-repo>.git"
-export TASK2ZXGC_REPO_DIR="${CODEX_HOME:-$HOME/.codex}/task2zxgc/task-report-repo"
-export TASK2ZXGC_USERNAME="$(git config user.name 2>/dev/null || whoami)"
+export TASK2OPC_REPO_URL="https://<your-gitlab-host>/<group>/<task-report-repo>.git"
+export TASK2OPC_REPO_DIR="${CODEX_HOME:-$HOME/.codex}/task2opc/task-report-repo"
+export TASK2OPC_USERNAME="$(git config user.name 2>/dev/null || whoami)"
 ```
 
 手动流程：
 
 ```bash
-TASK2ZXGC_SCRIPT="${MARKETPLACE_ZXGC_HOME:-$HOME/opc-skills}/plugins/opc-skills/skills/task2zxgc/scripts/task2zxgc.py"
-python3 "$TASK2ZXGC_SCRIPT" --dump-context > /tmp/task2zxgc-context.json
-python3 "$TASK2ZXGC_SCRIPT" --dry-run --agent-summary-file /tmp/task2zxgc-summary.json
-python3 "$TASK2ZXGC_SCRIPT" --push --agent-summary-file /tmp/task2zxgc-summary.json
+TASK2OPC_SCRIPT="${OPC_SKILLS_HOME:-$HOME/opc-skills}/plugins/opc-skills/skills/task2opc/scripts/task2opc.py"
+python3 "$TASK2OPC_SCRIPT" --dump-context > /tmp/task2opc-context.json
+python3 "$TASK2OPC_SCRIPT" --dry-run --agent-summary-file /tmp/task2opc-summary.json
+python3 "$TASK2OPC_SCRIPT" --push --agent-summary-file /tmp/task2opc-summary.json
 ```
 
-当前公开仓库未包含旧版团队安装/后置钩子指南及 `task2zxgc` 实现。本节保留历史行为说明，不代表当前可安装；可用技能以[当前目录](docs/skills-catalog.md)为准。
+当前公开仓库未包含旧版团队安装/后置钩子指南及 `task2opc` 实现。本节保留历史行为说明，不代表当前可安装；可用技能以[当前目录](docs/skills-catalog.md)为准。
 
 ## 多智能体协作技能包
 

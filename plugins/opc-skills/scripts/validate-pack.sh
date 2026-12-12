@@ -35,8 +35,8 @@ bash -n "$PLUGIN_ROOT/scripts/sync-skills.sh"
 if [ -f "$PLUGIN_ROOT/scripts/install-agent-memory-mcp.sh" ]; then
   bash -n "$PLUGIN_ROOT/scripts/install-agent-memory-mcp.sh"
 fi
-if [ -f "$MARKETPLACE_ROOT/scripts/install-marketplace-zxgc.sh" ]; then
-  bash -n "$MARKETPLACE_ROOT/scripts/install-marketplace-zxgc.sh"
+if [ -f "$MARKETPLACE_ROOT/scripts/install-opc-skills.sh" ]; then
+  bash -n "$MARKETPLACE_ROOT/scripts/install-opc-skills.sh"
 fi
 if [ -f "$MARKETPLACE_ROOT/scripts/auto-submit-marketplace-change.sh" ]; then
   bash -n "$MARKETPLACE_ROOT/scripts/auto-submit-marketplace-change.sh"
@@ -89,9 +89,9 @@ if command -v rg >/dev/null 2>&1 && [ -f "$PLUGIN_ROOT/skills/code-refactor/scri
   fi
 fi
 
-if command -v rg >/dev/null 2>&1 && [ -f "$PLUGIN_ROOT/skills/task2zxgc/scripts/task2zxgc.py" ]; then
-  rg -q '用户原始输入' "$PLUGIN_ROOT/skills/task2zxgc/scripts/task2zxgc.py"
-  rg -q 'user_original_inputs' "$PLUGIN_ROOT/skills/task2zxgc/scripts/task2zxgc.py"
+if command -v rg >/dev/null 2>&1 && [ -f "$PLUGIN_ROOT/skills/task2opc/scripts/task2opc.py" ]; then
+  rg -q '用户原始输入' "$PLUGIN_ROOT/skills/task2opc/scripts/task2opc.py"
+  rg -q 'user_original_inputs' "$PLUGIN_ROOT/skills/task2opc/scripts/task2opc.py"
 fi
 
 if command -v python3 >/dev/null 2>&1 && [ -f "$HOME/.codex/skills/.system/skill-creator/scripts/quick_validate.py" ]; then

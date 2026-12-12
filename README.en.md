@@ -14,16 +14,15 @@ This repository packages OPC personal/user-level Codex assets as a marketplace:
 
 It is intentionally local-first. Do not add auth files, tokens, cookies, private keys, or raw credential output.
 
-## Legacy Runtime Names
+## Runtime Names
 
-This public repository is published as `opc-skills`. Some runtime identifiers are intentionally still legacy-compatible:
+Repository directories, plugin and marketplace registration names, scripts, environment variables and application names all use `opc`:
 
-- repository directories no longer use `zxgc`: the plugin lives in `plugins/opc-skills`, the maintenance skill is `opc-skills`, and clone examples use `$HOME/opc-skills`;
-- the plugin registration name `marketplace-zxgc` is unchanged, so commands such as `codex plugin marketplace upgrade marketplace-zxgc` keep working;
-- environment variables such as `MARKETPLACE_ZXGC_HOME` and `ZXGC_SKILLS` remain supported;
-- the `task2zxgc` application name remains unchanged for compatibility.
+- plugin and marketplace registration name: `opc-skills` (for example `codex plugin marketplace upgrade opc-skills`);
+- environment variables: `OPC_SKILLS_HOME`, `OPC_SKILLS_ENV_FILE`, `OPC_SKILLS`, `OPC_LINK_SKILLS`, `OPC_REMOVED_SKILLS`, `TASK2OPC_*`;
+- task report application: `task2opc`; installer: `scripts/install-opc-skills.sh`.
 
-Do not rename those runtime identifiers without a separate migration plan.
+Upgrading from an older version: former names are no longer recognized. Remove the old marketplace registration and register again as `opc-skills`, rename local environment variables to the names above, and delete the old managed block from `AGENTS.md` by hand before running `install-agents-md.sh` again.
 
 ## Install On Other Machines
 
@@ -48,7 +47,7 @@ codex plugin marketplace add "$HOME/opc-skills"
 Upgrade after edits:
 
 ```bash
-codex plugin marketplace upgrade marketplace-zxgc
+codex plugin marketplace upgrade opc-skills
 ```
 
 ## Validate
@@ -87,8 +86,8 @@ Submit local marketplace changes after validation, branch creation, commit, push
 The script discovers the repository root from its own path, infers a content-based branch, and uses the packaged `code-refactor` auto-merge-request helper. For GitLab authentication, use one of:
 
 - Export `GITLAB_PERSONAL_ACCESS_TOKEN` or `GITLAB_TOKEN` in the shell.
-- Point `MARKETPLACE_ZXGC_ENV_FILE` to a local env file containing one of those variables.
-- Store a local env file at `$HOME/.config/marketplace-zxgc/env` or `$HOME/.marketplace-zxgc.env`.
+- Point `OPC_SKILLS_ENV_FILE` to a local env file containing one of those variables.
+- Store a local env file at `$HOME/.config/opc-skills/env` or `$HOME/.opc-skills.env`.
 - Configure Git's credential helper for the GitLab remote.
 
 Do not commit local env files, tokens, cookies, private keys, or raw credential output.
@@ -179,7 +178,7 @@ These names come from the original README and their descriptions from the histor
 | `algorithm-agent-trace-analysis` | Diagnose agent traces; obtain the skill, then provide sanitized tool logs and failure examples. |
 | `kg-code` | Map code relationships; obtain the skill, then provide repositories to index or a query. |
 | `agent-memory-mcp` | Persist searchable memory; obtain the skill and server, then configure the target MCP connection. |
-| `task2zxgc` | Export traceable reports; obtain the skill, preview sanitized output, then push with approval. |
+| `task2opc` | Export traceable reports; obtain the skill, preview sanitized output, then push with approval. |
 
 The generic planning, execution, and retrospective chain is packaged as:
 
@@ -191,7 +190,7 @@ These three skills are portable derivatives. They intentionally exclude machine-
 
 The following describes historical packaging and sync design; it does not establish that these skills or installers exist on the current branch.
 
-`task2zxgc` is kept marketplace-local as the single source of truth. It is not synced into `~/.codex/skills` by default.
+`task2opc` is kept marketplace-local as the single source of truth. It is not synced into `~/.codex/skills` by default.
 `kg-code` is packaged for multi-repository code graph create/query work and is synced explicitly when needed, not by default. Its helper can auto-install missing dependent skills from this marketplace pack; `c250` is packaged to support that opt-in dependency path and is not part of the default sync set.
 `agent-memory-mcp` is packaged with its MCP server source but is opt-in because installation writes a target-local `config.toml` MCP block. Use `plugins/opc-skills/scripts/install-agent-memory-mcp.sh` on each target machine.
 
@@ -233,9 +232,9 @@ The probe never executes discovered binaries; file evidence is not publisher ver
 Refresh-time name collisions still require checking the downloaded source. Never publish
 real profiles, credentials, subscription URLs or private sidecars.
 
-## Application: task2zxgc
+## Application: task2opc
 
-`task2zxgc` exports the current Codex session into a structured task report and pushes it to the configured report repository. Reports include an independent original-user-input section (`用户原始输入`) for sanitized excerpts of requirement files, command-line prompts, and user chat messages, so reviewers can evaluate whether the user provided effective task context.
+`task2opc` exports the current Codex session into a structured task report and pushes it to the configured report repository. Reports include an independent original-user-input section (`用户原始输入`) for sanitized excerpts of requirement files, command-line prompts, and user chat messages, so reviewers can evaluate whether the user provided effective task context.
 
 Default report repository:
 
@@ -252,21 +251,21 @@ https://<your-gitlab-host>/<group>/<task-report-repo>/-/blob/master/{username}/{
 Runtime configuration is local to each machine:
 
 ```bash
-export TASK2ZXGC_REPO_URL="https://<your-gitlab-host>/<group>/<task-report-repo>.git"
-export TASK2ZXGC_REPO_DIR="${CODEX_HOME:-$HOME/.codex}/task2zxgc/task-report-repo"
-export TASK2ZXGC_USERNAME="$(git config user.name 2>/dev/null || whoami)"
+export TASK2OPC_REPO_URL="https://<your-gitlab-host>/<group>/<task-report-repo>.git"
+export TASK2OPC_REPO_DIR="${CODEX_HOME:-$HOME/.codex}/task2opc/task-report-repo"
+export TASK2OPC_USERNAME="$(git config user.name 2>/dev/null || whoami)"
 ```
 
 Manual flow:
 
 ```bash
-TASK2ZXGC_SCRIPT="${MARKETPLACE_ZXGC_HOME:-$HOME/opc-skills}/plugins/opc-skills/skills/task2zxgc/scripts/task2zxgc.py"
-python3 "$TASK2ZXGC_SCRIPT" --dump-context > /tmp/task2zxgc-context.json
-python3 "$TASK2ZXGC_SCRIPT" --dry-run --agent-summary-file /tmp/task2zxgc-summary.json
-python3 "$TASK2ZXGC_SCRIPT" --push --agent-summary-file /tmp/task2zxgc-summary.json
+TASK2OPC_SCRIPT="${OPC_SKILLS_HOME:-$HOME/opc-skills}/plugins/opc-skills/skills/task2opc/scripts/task2opc.py"
+python3 "$TASK2OPC_SCRIPT" --dump-context > /tmp/task2opc-context.json
+python3 "$TASK2OPC_SCRIPT" --dry-run --agent-summary-file /tmp/task2opc-summary.json
+python3 "$TASK2OPC_SCRIPT" --push --agent-summary-file /tmp/task2opc-summary.json
 ```
 
-The legacy team-installation/posthook guide and `task2zxgc` implementation are not included in this snapshot. This section describes historical behavior, not an installable application; see the [current catalog](docs/skills-catalog.md) for available skills.
+The legacy team-installation/posthook guide and `task2opc` implementation are not included in this snapshot. This section describes historical behavior, not an installable application; see the [current catalog](docs/skills-catalog.md) for available skills.
 
 ## Multi-agent collaboration pack
 

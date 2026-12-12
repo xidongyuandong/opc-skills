@@ -62,8 +62,8 @@ import sys
 
 target = Path(sys.argv[1])
 source = Path(sys.argv[2])
-start = "<!-- marketplace-zxgc:start -->"
-end = "<!-- marketplace-zxgc:end -->"
+start = "<!-- opc-skills:start -->"
+end = "<!-- opc-skills:end -->"
 block = f"{start}\n{source.read_text(encoding='utf-8').rstrip()}\n{end}\n"
 
 old = target.read_text(encoding="utf-8") if target.exists() else ""
@@ -76,4 +76,4 @@ else:
 target.write_text(new, encoding="utf-8")
 PY
 
-echo "Installed managed marketplace-zxgc block into $TARGET"
+echo "Installed managed opc-skills block into $TARGET"

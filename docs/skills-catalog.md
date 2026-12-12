@@ -60,7 +60,7 @@ These inherited names are preserved for context, not installation. The former de
 | `self-improving-agent` | Yes | Compatibility alias for older self-improvement usage; route substantive work through `session-self-improvement`. |
 | `session-self-improvement` | Yes | Review a session or idea to decide whether to update rules, AGENTS, memory, skills or docs. |
 | `session-self-improvement-eval` | Yes | Evaluate whether a completed self-improvement run produced high-quality summaries, docs and final reporting. |
-| `task2zxgc` | No | Summarize the current Codex session into a structured task report and push it to the configured report repository. |
+| `task2opc` | No | Summarize the current Codex session into a structured task report and push it to the configured report repository. |
 | `twin-agent-owner` | Yes | Maintain OPC twin-agent evolution artifacts, goals, decision memory and persona-oriented summaries. |
 
 ## Default Sync Notes
@@ -71,13 +71,13 @@ The inherited sync script may list skills absent from this snapshot; an entry in
 - `auto-issue`: GitLab side effects.
 - `c250`: remote/container-specific workflow.
 - `kg-code`: larger code graph build/query surface.
-- `task2zxgc`: marketplace-local application source of truth.
+- `task2opc`: marketplace-local application source of truth.
 
 If a new skill is added to the pack, update this catalog and decide separately whether default sync is justified.
 
-## Naming Compatibility
+## Naming
 
-The public marketplace direction is `opc-skills`. The `marketplace-zxgc` and `task2zxgc` skill names are preserved as legacy runtime identifiers until a separate migration plan changes active skill names, environment variables, scripts, and installation paths together.
+All runtime identifiers use `opc`: the `opc-skills` registration name and maintenance skill, the `task2opc` application, and the `OPC_*` / `TASK2OPC_*` environment variables. See the README section on runtime names for upgrade steps.
 
 ## 可选的多智能体协作
 
