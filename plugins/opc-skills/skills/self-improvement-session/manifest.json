@@ -1,0 +1,10 @@
+{
+  "name": "self-improvement-session",
+  "version": "1.0.0",
+  "python": ">=3.9",
+  "packages": [],
+  "required_skills": [],
+  "optional_peers": ["engineer-router", "code-exec", "multi-agent-orchestrator"],
+  "optional_adapters": ["knowledge_query", "history_command"],
+  "entry": "SKILL.md"
+}

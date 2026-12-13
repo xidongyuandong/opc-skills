@@ -1,0 +1,8 @@
+{
+  "evidence": [
+    {"id":"goal","kind":"goal","text":"Empty exports must retain the schema."},
+    {"id":"bug","kind":"failure","text":"The empty list raised IndexError when retrieving the first item."},
+    {"id":"fix","kind":"correction","text":"User requested headers even without rows."},
+    {"id":"gap","kind":"gap","text":"Downstream import is untested."}
+  ]
+}

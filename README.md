@@ -1,5 +1,7 @@
 # opc-skills
 
+[独立复盘包 · 下载 ZIP](downloads/self-improvement-session-1.0.0.zip) · [self-improvement-session](plugins/opc-skills/skills/self-improvement-session/README.md) · Python 3.9+
+
 **简体中文** | [English](README.en.md)
 
 OPC 本地 Codex 技能市场。

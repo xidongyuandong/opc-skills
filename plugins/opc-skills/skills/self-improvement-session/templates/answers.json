@@ -1,0 +1,85 @@
+{
+  "evidence": [
+    {
+      "id": "lookup",
+      "text": "检索测试库的导出空表说明，未命中。空数组实测只返回表头"
+    },
+    {
+      "id": "test",
+      "text": "test_empty_export 失败，空列表取首行抛出 IndexError"
+    },
+    {
+      "id": "request",
+      "text": "用户第 3 条要求没有数据时仍保留列名"
+    },
+    {
+      "id": "skills",
+      "text": "skill 列表检索 export、schema，仅覆盖格式转换"
+    },
+    {
+      "id": "one",
+      "text": "任务 A 用 schema 和 export 转换订单"
+    },
+    {
+      "id": "two",
+      "text": "任务 B 用 schema 和 export 转换库存"
+    }
+  ],
+  "answers": [
+    {
+      "question_key": "valuable_new_knowledge",
+      "first_answer": "空表不生成文件",
+      "counter_question": "空结果仍需要哪些列？",
+      "evidence": [
+        "lookup",
+        "request"
+      ],
+      "novelty_or_root_cause_check": "novelty=verified",
+      "revised_answer": "空数组导出时按预设列名写表头",
+      "value_point": "下游能直接读取空表结构",
+      "destination": "knowledge-base",
+      "terminal_state": "needs-user-confirmation"
+    },
+    {
+      "question_key": "error_then_fixed",
+      "first_answer": "空列表取首行报错",
+      "counter_question": "为何原来的测试没触发越界？",
+      "evidence": [
+        "test"
+      ],
+      "novelty_or_root_cause_check": "root-cause:验证不足",
+      "revised_answer": "原用例只有非空输入，导出前先跑空数组用例",
+      "value_point": "提交前能发现空表越界",
+      "destination": "prevention",
+      "terminal_state": "no-action"
+    },
+    {
+      "question_key": "human_correction_and_fix",
+      "first_answer": "用户要求保留列名",
+      "counter_question": "哪些情况下不能从数据推断列名？",
+      "evidence": [
+        "request"
+      ],
+      "novelty_or_root_cause_check": "现有导出规范未覆盖空表",
+      "revised_answer": "在需求确认时明确无数据的表头规则",
+      "value_point": "下次用户无需补充空表约定",
+      "destination": "user corrections",
+      "terminal_state": "needs-user-confirmation"
+    },
+    {
+      "question_key": "missing_skill_workflow",
+      "first_answer": "先取 schema 再用 export",
+      "counter_question": "现有转换技能能否保证空表列名？",
+      "evidence": [
+        "skills",
+        "one",
+        "two"
+      ],
+      "novelty_or_root_cause_check": "已有技能仅处理非空数据",
+      "revised_answer": "批量导出时先用 schema 定列，再调用 export 并回读首行",
+      "value_point": "订单和库存导出可共用列名验证",
+      "destination": "new_workflow_skill",
+      "terminal_state": "needs-user-confirmation"
+    }
+  ]
+}
