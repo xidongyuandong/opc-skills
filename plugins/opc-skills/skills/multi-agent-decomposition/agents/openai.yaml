@@ -1,0 +1,4 @@
+interface:
+  display_name: "多智能体任务与技能拆解"
+  short_description: "将复杂任务或已有技能拆成上下文隔离、依赖清晰、可独立验收的协作流程"
+  default_prompt: "使用 $multi-agent-decomposition 将当前任务或指定技能改造成多智能体协作流程，验证依赖、写入范围与验收条件。"

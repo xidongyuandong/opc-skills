@@ -134,6 +134,7 @@ https://<your-gitlab-host>/<namespace>/<marketplace-repo>.git
 | [engineer-router](plugins/opc-skills/skills/engineer-router/SKILL.md) | 绑定项目工作区并建议职责，减少跨项目误操作；提供任务、项目标识和工作区路径调用。 |
 | [requirement-to-plan](plugins/opc-skills/skills/requirement-to-plan/SKILL.md) | 将模糊需求整理为可验收计划，减少返工；提供需求文件或目标，比较方案并生成待办。 |
 | [code-exec](plugins/opc-skills/skills/code-exec/SKILL.md) | 按已确认计划实现、测试和审查，控制改动范围；提供计划及执行授权，输出结果证据。 |
+| [multi-agent-decomposition](plugins/opc-skills/skills/multi-agent-decomposition/SKILL.md) | 将复杂任务或已有技能拆分为独立工作包，检查依赖、写入冲突和验收覆盖。 |
 | [multi-agent-orchestrator](plugins/opc-skills/skills/multi-agent-orchestrator/SKILL.md) | 按依赖与文件冲突安排协作，保留重试和验收；提供任务工作流及独立上下文，计算执行波次。 |
 | [self-improvement-session](plugins/opc-skills/skills/self-improvement-session/SKILL.md) | 复盘任务并归档可复用经验，减少重复错误；提供结果或纠偏记录，行为规则变更另行确认。 |
 | [opc-skills](plugins/opc-skills/skills/opc-skills/SKILL.md) | 维护技能包、目录和安装约定，保持兼容；在克隆仓库中提出更新、同步或校验需求。 |

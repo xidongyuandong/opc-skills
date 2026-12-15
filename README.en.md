@@ -139,6 +139,7 @@ Available skills and historical entries are separated using the current reposito
 | [engineer-router](plugins/opc-skills/skills/engineer-router/SKILL.md) | Bind project scope for safer handoffs; provide a task, project ID and workspace. |
 | [requirement-to-plan](plugins/opc-skills/skills/requirement-to-plan/SKILL.md) | Turn requirements into a verifiable plan; provide a goal or spec to compare options. |
 | [code-exec](plugins/opc-skills/skills/code-exec/SKILL.md) | Implement and verify approved scope; provide the confirmed plan and execution approval. |
+| [multi-agent-decomposition](plugins/opc-skills/skills/multi-agent-decomposition/SKILL.md) | Split complex tasks or existing skills into scoped agent assignments and check dependencies, write conflicts and acceptance coverage. |
 | [multi-agent-orchestrator](plugins/opc-skills/skills/multi-agent-orchestrator/SKILL.md) | Coordinate dependencies and retries; provide workflow and context to compute ready waves. |
 | [self-improvement-session](plugins/opc-skills/skills/self-improvement-session/SKILL.md) | Learn from outcomes or corrections; provide evidence, then approve behavior changes separately. |
 | [opc-skills](plugins/opc-skills/skills/opc-skills/SKILL.md) | Maintain pack consistency; request updates, sync or validation from the cloned repository. |

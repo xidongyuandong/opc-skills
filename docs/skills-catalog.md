@@ -24,6 +24,7 @@ Only these entries are available in this public snapshot. This table and both RE
 | `firecrawl-recursive-site` | No | Bounded site crawl for topic-relevant pages with a coverage ledger; provide a topic, direction and seed URL, get included, missed and failed lists. |
 | `fix-issues-switch-codex-login-method` | No | Preview or switch the model provider recorded in local unarchived Codex sessions (rollout first line plus SQLite index) to the current `config.toml` `model_provider`, so old sessions stop using the previous provider after a login-method change; same-byte-length guard, per-session commit, re-preview verification. |
 | `opc-skills` | Yes | Maintain this local Codex marketplace pack, including skills, AGENTS templates, hooks, install scripts and validation. |
+| `multi-agent-decomposition` | No | Convert tasks and existing skills into a validated dependency graph and generate per-agent work packets. |
 | `multi-agent-orchestrator` | No | Coordinate dependency waves, file ownership and acceptance. |
 | `paper-llm-wiki` | No | Compile papers and technical documents into a maintainable wiki that keeps contradictions and tradeoffs; provide a corpus, get a queryable, lint-checked wiki. |
 | `read-wechat-articles` | No | Read and save WeChat Official Account articles with source receipts; provide article links, get Markdown, original HTML and metadata. |
