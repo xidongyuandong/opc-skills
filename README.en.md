@@ -168,7 +168,6 @@ These names come from the original README and their descriptions from the histor
 | `codex-hook` | Fix one hook; obtain the skill, then provide its script, config and error details. |
 | `codex-remote-container` | Set up Codex containers; obtain the skill, then provide connection and container configuration. |
 | `codex-ssh-remote-config` | Set up remote Codex; obtain the skill, then provide host, directories and login state. |
-| `c250` | Operate a designated container; obtain and adapt the skill, then provide the intended operation. |
 | `algorithm-engineer-workflow` | Coordinate ML diagnosis; obtain the skill, then provide model goals, code and experiment records. |
 | `algorithm-data-diagnosis` | Diagnose data defects; obtain the skill, then provide samples, schema and observed issues. |
 | `algorithm-tensorboard-analysis` | Analyze training curves; obtain the skill, then provide TensorBoard events and experiment context. |
@@ -193,7 +192,7 @@ These three skills are portable derivatives. They intentionally exclude machine-
 The following describes historical packaging and sync design; it does not establish that these skills or installers exist on the current branch.
 
 `task2opc` is kept marketplace-local as the single source of truth. It is not synced into `~/.codex/skills` by default.
-`kg-code` is packaged for multi-repository code graph create/query work and is synced explicitly when needed, not by default. Its helper can auto-install missing dependent skills from this marketplace pack; `c250` is packaged to support that opt-in dependency path and is not part of the default sync set.
+`kg-code` is packaged for multi-repository code graph create/query work and is synced explicitly when needed, not by default. Its helper can auto-install missing dependent skills from this marketplace pack.
 `agent-memory-mcp` is packaged with its MCP server source but is opt-in because installation writes a target-local `config.toml` MCP block. Use `plugins/opc-skills/scripts/install-agent-memory-mcp.sh` on each target machine.
 
 Skill sync backs up replaced skills under `$CODEX_HOME/backups/skills/<timestamp>/` and also moves known deprecated skill stubs out of the active skills directory.
