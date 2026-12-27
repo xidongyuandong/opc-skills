@@ -1,6 +1,6 @@
 # opc-skills
 
-[Standalone retrospective · download ZIP](downloads/self-improvement-session-1.0.0.zip) · [self-improvement-session](plugins/opc-skills/skills/self-improvement-session/README.md) · Python 3.9+
+[Standalone retrospective · download ZIP](downloads/self-improvement-session-1.1.0.zip) · [self-improvement-session](plugins/opc-skills/skills/self-improvement-session/README.md) · Python 3.9+
 
 [简体中文](README.md) | **English**
 
@@ -140,7 +140,7 @@ Available skills and historical entries are separated using the current reposito
 | [requirement-to-plan](plugins/opc-skills/skills/requirement-to-plan/SKILL.md) | Turn requirements into a verifiable plan; provide a goal or spec to compare options. |
 | [code-exec](plugins/opc-skills/skills/code-exec/SKILL.md) | Implement and verify approved scope; provide the confirmed plan and execution approval. |
 | [multi-agent-orchestrator](plugins/opc-skills/skills/multi-agent-orchestrator/SKILL.md) | Coordinate dependencies and retries; provide workflow and context to compute ready waves. |
-| [self-improvement-session](plugins/opc-skills/skills/self-improvement-session/SKILL.md) | Learn from outcomes or corrections; provide evidence, then approve behavior changes separately. |
+| [self-improvement-session](plugins/opc-skills/skills/self-improvement-session/SKILL.md) | Review outcomes or corrections, decide what to persist, and keep receipts and a ledger of approved changes for later review. |
 | [opc-skills](plugins/opc-skills/skills/opc-skills/SKILL.md) | Maintain pack consistency; request updates, sync or validation from the cloned repository. |
 | [clash-verge-add-static-ip](plugins/opc-skills/skills/clash-verge-add-static-ip/SKILL.md) | Self-contained static-IP workflow; check installation first, then provide profile and proxy details. No sibling skill needed. |
 | [ssh-to-socks5](plugins/opc-skills/skills/ssh-to-socks5/SKILL.md) | Deploy or troubleshoot a server-side SOCKS5 over authorized SSH; verify auth, rejection and real exit with a read-only probe. |

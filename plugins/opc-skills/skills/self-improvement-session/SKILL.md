@@ -135,6 +135,8 @@ When historical comparison is useful:
 3. Record source, relationship, match terms, and why current verification is required.
 4. Compare requirement type, correction pattern, implementation, validation, and remaining risk.
 5. If evidence is weak or unavailable, report `blocked-with-reason`; do not invent recurrence.
+6. Check whether an earlier decision failed. Run `python3 scripts/decision_ledger.py search "SYMPTOM" --project NAME --version VERSION`. It reads only this skill's local ledger. For each relevant match report `recurred`, `not-recurred`, or `unknown` with evidence from the current task. A match alone is not recurrence, and no match is not proof that the problem is new.
+7. When a problem recurred after an applied decision, ask why that change did not work: never applied, not found, found but not used, unclear, missed by acceptance, or outdated. Correct the earlier decision instead of adding a parallel rule.
 
 Do not run full-history analysis unless the user explicitly requests it.
 
@@ -188,6 +190,30 @@ Decide whether the task produced a reusable multi-step workflow. If yes, draft:
 - why a case, rule, or evaluator alone is insufficient.
 
 Otherwise state `no-action` or `rejected` with a reason.
+
+## Step 8: four persistence decisions
+
+After the candidate analysis, every explicit run ends with one decision card. It is the final word on what gets persisted; when another table disagrees, the card wins. All four may be `no`, each with a reason.
+
+| Decision key | Question | Say `yes` only when |
+|---|---|---|
+| `kb_sediment` | Is there a fact worth adding to a knowledge base? | a named search confirmed it is missing; unverified novelty is `no-action` or `blocked-with-reason` |
+| `skill_agent_optimize` | Should an existing skill or role change? | the exact file and section are named, and the step that would fail again without the change |
+| `agents_md_constraint` | Is a global rule justified? | it applies across tasks, has at least two pieces of evidence, and no existing rule covers it; otherwise use a skill or case |
+| `new_workflow_skill` | Is a new skill justified? | the workflow occurred at least twice and no existing skill covers it; fix routing when one does |
+
+Use the [card template](reference.md#decision-card-template). Give each `yes` an id `YYYYMMDD-<topic>-<decision key>`. Present all drafts at one confirmation point. Until the user confirms, a `yes` stays `needs-user-confirmation`.
+
+### Applying a confirmed decision
+
+1. Before editing, run `python3 scripts/apply_receipt.py snapshot FILE... --candidate ID --approval-quote "USER WORDS" --approval-source LOCATOR`. Copy the user's whole reply. The script accepts only a short, plain confirmation such as `确认，按草稿修改` or `yes, apply it`, optionally followed by the decision ids it covers. Never write, trim or reword the quote. When a reply is rejected, ask the user for a plain confirmation, even if the meaning seems obvious.
+2. Make only the approved change.
+3. Run `python3 scripts/apply_receipt.py finalize RECEIPT --test "COMMAND"` with a check that would fail if the original problem were still present. Commands run without a shell.
+4. Record every `yes` with `python3 scripts/decision_ledger.py append` (see `--help`). Only a receipt with status `applied` permits the `applied` state. Unfinished items need `--next-action`.
+
+Receipts, backups of the edited files and the ledger stay under `~/.codex`, or the directory given with `--root`. Backups contain the original file content, so do not target files that hold credentials. The ledger is append-only: correct an entry with `--supersedes`. Use `decision_ledger.py audit` to list applied decisions whose files have since changed.
+
+A receipt proves that files changed and local checks passed. It does not prove who approved, that the change is right, or that the problem will not recur. The ledger always stores `effect` as `unknown`; claim improvement only from later paired observations.
 
 ## Behavior-impact candidate matrix
 
@@ -273,6 +299,8 @@ Before drafting a new skill or role, search existing assets for the same trigger
 
 ## Reusable candidates
 - Candidate matrix reference:
+- Decision card:
+- Earlier decisions checked (recurred / not-recurred / unknown):
 ```
 
 ## Case summary requirements
@@ -317,7 +345,7 @@ The result measures structural coverage and sensitive-pattern risk. It does not 
 1. Actual result and user value.
 2. Core judgment and prevention mechanism.
 3. Trigger and archive status.
-4. Behavior-impact candidate matrix terminal states.
+4. Decision card and behavior-impact candidate matrix terminal states.
 5. Ownership, workflow, and evaluation decisions.
 6. Validation proof and boundaries.
 7. Next confirmation item, intentionally untouched scope, and rollback.
