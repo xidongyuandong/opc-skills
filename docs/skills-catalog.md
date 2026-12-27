@@ -48,7 +48,6 @@ These inherited names are preserved for context, not installation. The former de
 | `algorithm-training-debug` | Yes | Debug training failures, fine-tuning scripts, optimizer/config issues, checkpoint handling, OOM, NaN and reproducibility. |
 | `algorithm-training-review` | Yes | Review training workflows, scripts, TensorBoard metrics, checkpoints, reward functions, RL logs and improvement plans. |
 | `auto-issue` | No | Create, update, or draft GitLab issues from user-provided context or current repository facts. |
-| `c250` | No | Operate container250 through local wrappers and support c250-specific Codex sync or remote execution workflows. |
 | `codex-hook` | Yes | Focused single-hook creation, modification, validation and troubleshooting for Codex hook scripts/config. |
 | `codex-hooks` | Yes | Main workflow for Codex hook design, installation, migration, validation and troubleshooting. |
 | `codex-remote-container` | Yes | Configure and operate Codex inside remote Docker/devcontainer environments. |
@@ -69,7 +68,6 @@ The inherited sync script may list skills absent from this snapshot; an entry in
 
 - `agent-memory-mcp`: target-local MCP config and dependencies.
 - `auto-issue`: GitLab side effects.
-- `c250`: remote/container-specific workflow.
 - `kg-code`: larger code graph build/query surface.
 - `task2opc`: marketplace-local application source of truth.
 

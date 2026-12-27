@@ -38,13 +38,13 @@ AGENT_MEMORY_WORKSPACE="${AGENT_MEMORY_WORKSPACE:-$HOME}" \
 "$OPC_SKILLS_HOME/plugins/opc-skills/scripts/install-agent-memory-mcp.sh" --apply
 ```
 
-c250:
+Remote container, with paths adapted to that container:
 
 ```bash
-CODEX_HOME=/data/jenkins/.codex/home \
-AGENT_MEMORY_PROJECT_ID=c250-jenkins-home \
-AGENT_MEMORY_WORKSPACE=/data/jenkins \
-/data/jenkins/opc-skills/plugins/opc-skills/scripts/install-agent-memory-mcp.sh --apply
+CODEX_HOME=/workspace/.codex \
+AGENT_MEMORY_PROJECT_ID=remote-container \
+AGENT_MEMORY_WORKSPACE=/workspace \
+/workspace/opc-skills/plugins/opc-skills/scripts/install-agent-memory-mcp.sh --apply
 ```
 
 ## Install On Other Machines
@@ -121,7 +121,7 @@ The algorithm engineering skill set is included in the default sync set:
 - `algorithm-eval-closure`
 - `algorithm-agent-trace-analysis`
 
-`kg-code` is packaged for multi-repository code graph create/query work. It is intentionally excluded from the default sync set; install it explicitly with `OPC_SKILLS="kg-code" .../sync-skills.sh --apply` or `c250-sync-codex --skills kg-code`. Its `ensure-skills` helper can auto-install missing dependent skills from local sources; `c250` is packaged only to support that opt-in dependency path.
+`kg-code` is packaged for multi-repository code graph create/query work. It is intentionally excluded from the default sync set; install it explicitly with `OPC_SKILLS="kg-code" .../sync-skills.sh --apply`. Its `ensure-skills` helper can auto-install missing dependent skills from local sources.
 
 `task2opc` is intentionally excluded from the default sync set so the marketplace copy remains the only maintained copy.
 

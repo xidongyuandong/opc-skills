@@ -163,7 +163,6 @@ https://<your-gitlab-host>/<namespace>/<marketplace-repo>.git
 | `codex-hook` | 创建或修复单个钩子，缩小排障范围；补齐技能后，提供钩子脚本、配置及错误信息。 |
 | `codex-remote-container` | 配置远程容器中的Codex，隔离开发环境；补齐技能后，提供连接方式及容器配置。 |
 | `codex-ssh-remote-config` | 配置SSH远程Codex及网络环境；补齐技能后，提供主机、目录和登录状态，定位连接问题。 |
-| `c250` | 通过本地封装操作指定容器，支持同步和远程执行；补齐技能并适配容器后提供操作目标。 |
 | `algorithm-engineer-workflow` | 统筹数据、训练和评测诊断，明确改进路径；补齐技能后，提供模型目标、代码和实验记录。 |
 | `algorithm-data-diagnosis` | 检查数据质量、标签和泄漏，降低训练偏差；补齐技能后，提供样本、字段定义及异常表现。 |
 | `algorithm-tensorboard-analysis` | 分析损失、奖励等训练曲线，判断收敛问题；补齐技能后，提供事件文件和实验背景。 |
@@ -188,7 +187,7 @@ https://<your-gitlab-host>/<namespace>/<marketplace-repo>.git
 以下为历史打包与同步设计说明，不代表当前分支已包含相应技能或安装脚本。
 
 `task2opc` 保留在技能市场本地，作为唯一真源，默认不同步到 `~/.codex/skills`。
-`kg-code` 用于跨仓库代码图谱的创建和查询，按需显式同步，默认不同步。其辅助工具可从本技能包自动安装缺失的依赖技能；打包 `c250` 是为了支持这条按需启用的依赖路径，它不属于默认同步集。
+`kg-code` 用于跨仓库代码图谱的创建和查询，按需显式同步，默认不同步。其辅助工具可从本技能包自动安装缺失的依赖技能。
 `agent-memory-mcp` 随附 MCP 服务端源码，但需按需启用，因为安装会向目标机器本地的 `config.toml` 写入 MCP 配置块。请在每台目标机器上使用 `plugins/opc-skills/scripts/install-agent-memory-mcp.sh`。
 
 技能同步会将被替换的技能备份到 `$CODEX_HOME/backups/skills/<timestamp>/`，并将已知废弃的技能占位目录移出当前启用的技能目录。
