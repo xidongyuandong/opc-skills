@@ -92,6 +92,18 @@ What intent, evidence, or boundary was missed?
 What should the first action and validation gate be next time?
 ```
 
+## Decision card template
+
+```markdown
+### Decision card
+| decision_id | decision key | decision | source | change next time | evidence | search for duplicates | target | terminal_state | receipt or next action |
+|---|---|---|---|---|---|---|---|---|---|
+| - | kb_sediment | no | question 1 | - | existing entry already covers it | knowledge base searched for "empty export" | - | no-action | - |
+| 20260102-export-skill_agent_optimize | skill_agent_optimize | yes | question 2 | test an empty list before exporting | test_empty_export failed | no export skill checks empty input | /abs/path/export/SKILL.md | needs-user-confirmation | wait for confirmation |
+```
+
+Use one row per independent change. Leave the id empty for `no`. State a reason for every `no`.
+
 ## Evaluation decision template
 
 ```markdown

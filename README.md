@@ -1,6 +1,6 @@
 # opc-skills
 
-[独立复盘包 · 下载 ZIP](downloads/self-improvement-session-1.0.0.zip) · [self-improvement-session](plugins/opc-skills/skills/self-improvement-session/README.md) · Python 3.9+
+[独立复盘包 · 下载 ZIP](downloads/self-improvement-session-1.1.0.zip) · [self-improvement-session](plugins/opc-skills/skills/self-improvement-session/README.md) · Python 3.9+
 
 **简体中文** | [English](README.en.md)
 
@@ -135,7 +135,7 @@ https://<your-gitlab-host>/<namespace>/<marketplace-repo>.git
 | [requirement-to-plan](plugins/opc-skills/skills/requirement-to-plan/SKILL.md) | 将模糊需求整理为可验收计划，减少返工；提供需求文件或目标，比较方案并生成待办。 |
 | [code-exec](plugins/opc-skills/skills/code-exec/SKILL.md) | 按已确认计划实现、测试和审查，控制改动范围；提供计划及执行授权，输出结果证据。 |
 | [multi-agent-orchestrator](plugins/opc-skills/skills/multi-agent-orchestrator/SKILL.md) | 按依赖与文件冲突安排协作，保留重试和验收；提供任务工作流及独立上下文，计算执行波次。 |
-| [self-improvement-session](plugins/opc-skills/skills/self-improvement-session/SKILL.md) | 复盘任务并归档可复用经验，减少重复错误；提供结果或纠偏记录，行为规则变更另行确认。 |
+| [self-improvement-session](plugins/opc-skills/skills/self-improvement-session/SKILL.md) | 复盘任务，用四项决定确定经验写到哪里；确认后的改动留回执和台账，下次可回查。提供结果或纠偏记录即可使用。 |
 | [opc-skills](plugins/opc-skills/skills/opc-skills/SKILL.md) | 维护技能包、目录和安装约定，保持兼容；在克隆仓库中提出更新、同步或校验需求。 |
 | [clash-verge-add-static-ip](plugins/opc-skills/skills/clash-verge-add-static-ip/SKILL.md) | 创建独立静态IP订阅并核验出口；先检查 Clash Verge 安装，再提供配置路径和代理资料；仅安装此目录。 |
 | [ssh-to-socks5](plugins/opc-skills/skills/ssh-to-socks5/SKILL.md) | 通过已授权 SSH 在云服务器上部署或排查可直连的 SOCKS5，并用只读探针验证认证、拒绝和实际出口；提供主机、端口和私有凭证位置。 |

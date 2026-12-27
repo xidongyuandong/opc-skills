@@ -28,7 +28,7 @@ Only these entries are available in this public snapshot. This table and both RE
 | `paper-llm-wiki` | No | Compile papers and technical documents into a maintainable wiki that keeps contradictions and tradeoffs; provide a corpus, get a queryable, lint-checked wiki. |
 | `read-wechat-articles` | No | Read and save WeChat Official Account articles with source receipts; provide article links, get Markdown, original HTML and metadata. |
 | `requirement-to-plan` | No | Converts ambiguous or document-driven requirements into one evidence-based, confirmation-gated Plan/Todo. |
-| `self-improvement-session` | No | Archives factual retrospectives and drafts reusable behavior improvements while requiring confirmation for behavior-changing assets. |
+| `self-improvement-session` | No | Archives factual retrospectives, drafts behavior improvements that require confirmation, and records approved changes in local receipts and a decision ledger for later review. |
 | `ssh-to-socks5` | No | Deploy, verify or troubleshoot a directly reachable server-side SOCKS5 service over authorized SSH (Dante/PAM credentials, fixed-exit acceptance, listener and autostart checks), with a read-only positive/negative probe. |
 
 ## Historical Catalog (not packaged)

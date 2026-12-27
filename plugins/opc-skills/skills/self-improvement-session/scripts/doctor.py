@@ -16,7 +16,7 @@ CORE = (
     "SKILL.md", "reference.md", "scripts/doctor.py", "scripts/archive.py", "manifest.json", "scripts/adapters.py",
     "scripts/reflection_flow.py", "scripts/reflection_quality.py",
     "scripts/reflection_metrics.py", "scripts/evaluate_summary_quality.py",
-    "scripts/check_closure_consistency.py",
+    "scripts/check_closure_consistency.py", "scripts/apply_receipt.py", "scripts/decision_ledger.py",
 )
 PEERS = ("engineer-router", "code-exec", "multi-agent-orchestrator")
 
